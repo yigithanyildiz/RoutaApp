@@ -17,24 +17,24 @@ struct TermsOfServiceView: View {
 
                         Image(systemName: "doc.text.fill")
                             .font(.system(size: 40))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .padding(.top, RoutaSpacing.sm)
 
                     VStack(spacing: RoutaSpacing.xs) {
                         Text("Kullanım Koşulları")
                             .font(.system(size: 24, weight: .bold))
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                             .multilineTextAlignment(.center)
 
                         Text("Yürürlük tarihi: \(Date().formatted(date: .abbreviated, time: .omitted))")
                             .routaCaption1()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                     }
 
                     Text("Routa'yı kullanarak bu koşulları kabul etmiş olursunuz")
                         .routaBody()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.bottom, RoutaSpacing.sm)
                 }
@@ -57,7 +57,7 @@ struct TermsOfServiceView: View {
             } header: {
                 Text("GENEL KURALLAR")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // User Responsibilities Section
@@ -77,11 +77,11 @@ struct TermsOfServiceView: View {
                     HStack(spacing: RoutaSpacing.sm) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .font(.system(size: 16))
-                            .foregroundColor(.routaWarning)
+                            .foregroundStyle(Color.routaWarning)
 
                         Text("Bu kurallara uymayan hesaplar askıya alınabilir veya silinebilir.")
                             .routaCallout()
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                             .fontWeight(.semibold)
                     }
                 }
@@ -89,7 +89,7 @@ struct TermsOfServiceView: View {
             } header: {
                 Text("KULLANICI SORUMLULUKLARI")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Limitations Section
@@ -109,11 +109,11 @@ struct TermsOfServiceView: View {
                     HStack(spacing: RoutaSpacing.sm) {
                         Image(systemName: "info.circle.fill")
                             .font(.system(size: 16))
-                            .foregroundColor(.routaAccent)
+                            .foregroundStyle(Color.routaAccent)
 
                         Text("Seyahat kararlarınızı verirken güncel bilgileri kontrol etmek size aittir.")
                             .routaCallout()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                             .italic()
                     }
                 }
@@ -121,7 +121,7 @@ struct TermsOfServiceView: View {
             } header: {
                 Text("SORUMLULUK SINIRLARI")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Updates and Contact Section
@@ -129,17 +129,17 @@ struct TermsOfServiceView: View {
                 VStack(alignment: .leading, spacing: RoutaSpacing.md) {
                     Text("Güncellemeler")
                         .routaHeadline()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
 
                     Text("Bu kullanım koşulları zaman zaman güncellenebilir. Önemli değişiklikler hakkında bilgilendirileceksiniz.")
                         .routaBody()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
                 }
                 .padding(.vertical, RoutaSpacing.xs)
             } header: {
                 Text("GÜNCELLEMELER")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Contact Section
@@ -151,7 +151,7 @@ struct TermsOfServiceView: View {
             } header: {
                 Text("İLETİŞİM")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Footer
@@ -159,11 +159,11 @@ struct TermsOfServiceView: View {
                 VStack(spacing: RoutaSpacing.xs) {
                     Text("Son güncelleme tarihi:")
                         .routaCaption2()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
 
                     Text(Date().formatted(date: .complete, time: .omitted))
                         .routaCaption1()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
                         .fontWeight(.semibold)
                 }
                 .frame(maxWidth: .infinity)
@@ -182,19 +182,19 @@ struct TermsOfServiceView: View {
         VStack(alignment: .leading, spacing: RoutaSpacing.md) {
             Text(title)
                 .routaHeadline()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
 
             VStack(alignment: .leading, spacing: RoutaSpacing.xs) {
                 ForEach(items, id: \.self) { item in
                     HStack(alignment: .top, spacing: RoutaSpacing.sm) {
                         Text("•")
                             .routaBody()
-                            .foregroundColor(.routaSecondary)
+                            .foregroundStyle(Color.routaSecondary)
                             .frame(width: 12, alignment: .leading)
 
                         Text(item)
                             .routaBody()
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                     }
                 }
             }
@@ -211,17 +211,17 @@ struct TermsOfServiceView: View {
 
                 Image(systemName: icon)
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .routaCaption1()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
 
                 Text(value)
                     .routaCallout()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
             }
 
             Spacer()

@@ -37,19 +37,19 @@ struct LoginPromptSheet: View {
                             
                             Image(systemName: "person.circle.fill")
                                 .font(.system(size: 40))
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                         }
                         
                         // Title
                         Text(title)
                             .routaTitle2()
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                             .multilineTextAlignment(.center)
                         
                         // Message
                         Text(message)
                             .routaBody()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, RoutaSpacing.md)
                     }
@@ -93,7 +93,7 @@ struct LoginPromptSheet: View {
                                     Text("Misafir Olarak Devam Et")
                                         .routaCallout()
                                 }
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                                 .padding(.vertical, RoutaSpacing.sm)
                             }
                         }
@@ -104,7 +104,7 @@ struct LoginPromptSheet: View {
                             dismiss()
                         }
                         .font(.routaCallout())
-                        .foregroundColor(Color.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                         .padding(.top, RoutaSpacing.sm)
                     }
                 }
@@ -118,7 +118,7 @@ struct LoginPromptSheet: View {
                     Button("Kapat") {
                         dismiss()
                     }
-                    .foregroundColor(.routaPrimary)
+                    .foregroundStyle(Color.routaPrimary)
                 }
             }
         }

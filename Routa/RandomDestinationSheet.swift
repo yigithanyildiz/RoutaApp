@@ -14,7 +14,7 @@ struct RandomDestinationSheet: View {
                 Color.routaBackground.ignoresSafeArea()
 
                 ScrollView {
-                    VStack(spacing: RoutaSpacing.xl) {
+                    VStack() {
                         // Header
                         headerSection
 
@@ -23,8 +23,9 @@ struct RandomDestinationSheet: View {
 
                         // Action Buttons
                         actionButtons
+                            .padding(.top, RoutaSpacing.md)
                     }
-                    .padding(RoutaSpacing.lg)
+                        .padding(RoutaSpacing.lg)
                 }
             }
             .toolbar {
@@ -33,7 +34,7 @@ struct RandomDestinationSheet: View {
                         dismiss()
                     }) {
                         Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                             .font(.system(size: 24))
                     }
                 }
@@ -74,16 +75,15 @@ struct RandomDestinationSheet: View {
                         )
                     )
             }
-            .padding(.top, RoutaSpacing.lg)
 
             Text("✨ Senin İçin Seçtik!")
                 .routaTitle1()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
                 .multilineTextAlignment(.center)
 
             Text("Dünya seni buralara götürüyor")
                 .routaBody()
-                .foregroundColor(.routaTextSecondary)
+                .foregroundStyle(Color.routaTextSecondary)
                 .multilineTextAlignment(.center)
         }
     }
@@ -119,23 +119,23 @@ struct RandomDestinationSheet: View {
                 // City name
                 Text(destination.name)
                     .font(.system(size: 32, weight: .bold))
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 // Country with flag
                 HStack(spacing: RoutaSpacing.xs) {
                     Image(systemName: "mappin.circle.fill")
-                        .foregroundColor(.routaPrimary)
+                        .foregroundStyle(Color.routaPrimary)
 
                     Text(destination.country)
                         .routaTitle3()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
 
                 // Description
                 if !destination.description.isEmpty {
                     Text(destination.description)
                         .routaBody()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
                         .lineLimit(4)
                         .padding(.top, RoutaSpacing.sm)
                 }
@@ -144,12 +144,12 @@ struct RandomDestinationSheet: View {
                 if !destination.popularMonths.isEmpty {
                     HStack(spacing: RoutaSpacing.xs) {
                         Image(systemName: "calendar")
-                            .foregroundColor(.routaPrimary)
+                            .foregroundStyle(Color.routaPrimary)
                             .font(.system(size: 14))
 
                         Text("En İyi: \(destination.popularMonths.prefix(3).joined(separator: ", "))")
                             .routaCaption1()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                     }
                     .padding(.top, RoutaSpacing.sm)
                 }
@@ -179,7 +179,7 @@ struct RandomDestinationSheet: View {
                 .background(
                     RoutaGradients.primaryGradient
                 )
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .routaShadow(.medium)
             }
@@ -204,7 +204,7 @@ struct RandomDestinationSheet: View {
                 .frame(maxWidth: .infinity)
                 .padding(RoutaSpacing.md)
                 .background(Color.routaSurface)
-                .foregroundColor(.routaPrimary)
+                .foregroundStyle(Color.routaPrimary)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
@@ -224,7 +224,7 @@ struct RandomDestinationSheet: View {
             .overlay(
                 Image(systemName: "photo")
                     .font(.system(size: 50))
-                    .foregroundColor(.white.opacity(0.5))
+                    .foregroundStyle(.white.opacity(0.5))
             )
     }
 

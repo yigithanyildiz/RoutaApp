@@ -37,7 +37,6 @@ struct ParallaxBackground: View {
     var body: some View {
         GeometryReader { geometry in
             let pageWidth = geometry.size.width
-            let totalWidth = pageWidth * CGFloat(totalPages)
             
             // Background layers with different parallax speeds
             ZStack {
@@ -217,11 +216,11 @@ struct AnimatedSkipButton: View {
             HStack(spacing: 8) {
                 Text("Atla")
                     .routaCallout()
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 
                 Image(systemName: "arrow.right")
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .rotationEffect(.degrees(isHovered ? 45 : 0))
             }
             .padding(.horizontal, 20)
@@ -271,7 +270,7 @@ struct OnboardingSuccessAnimation: View {
             // Success icon
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 80, weight: .bold))
-                .foregroundColor(.routaSuccess)
+                .foregroundStyle(Color.routaSuccess)
                 .scaleEffect(scale)
                 .rotationEffect(.degrees(rotation))
             
@@ -372,7 +371,7 @@ extension View {
         ForEach(0..<5) { currentPage in
             VStack {
                 Text("Page \(currentPage) - \(currentPage * 25)% Progress")
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .font(.caption)
                 
                 InteractiveProgressBar(currentPage: currentPage, totalPages: 5) { page in
@@ -382,7 +381,7 @@ extension View {
         }
         
         Text("Dots at: 0%, 25%, 50%, 75%, 100%")
-            .foregroundColor(.white.opacity(0.7))
+            .foregroundStyle(.white.opacity(0.7))
             .font(.caption2)
         
         AnimatedSkipButton {

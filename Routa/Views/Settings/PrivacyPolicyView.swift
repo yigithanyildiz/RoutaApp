@@ -17,24 +17,24 @@ struct PrivacyPolicyView: View {
 
                         Image(systemName: "shield.fill")
                             .font(.system(size: 40))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .padding(.top, RoutaSpacing.sm)
 
                     VStack(spacing: RoutaSpacing.xs) {
                         Text("Gizlilik Politikası")
                             .font(.system(size: 24, weight: .bold))
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                             .multilineTextAlignment(.center)
 
                         Text("Son güncelleme: \(Date().formatted(date: .abbreviated, time: .omitted))")
                             .routaCaption1()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                     }
 
                     Text("Verilerinizin gizliliği bizim için önceliklidir")
                         .routaBody()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.bottom, RoutaSpacing.sm)
                 }
@@ -57,7 +57,7 @@ struct PrivacyPolicyView: View {
             } header: {
                 Text("VERİ TOPLAMA")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Data Usage Section
@@ -76,11 +76,11 @@ struct PrivacyPolicyView: View {
                     HStack(spacing: RoutaSpacing.sm) {
                         Image(systemName: "checkmark.shield.fill")
                             .font(.system(size: 16))
-                            .foregroundColor(.routaSuccess)
+                            .foregroundStyle(Color.routaSuccess)
 
                         Text("Verilerinizi üçüncü taraflarla paylaşmıyoruz veya satmıyoruz.")
                             .routaCallout()
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                             .fontWeight(.semibold)
                     }
                 }
@@ -88,7 +88,7 @@ struct PrivacyPolicyView: View {
             } header: {
                 Text("VERİ KULLANIMI")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Data Protection Section
@@ -107,11 +107,11 @@ struct PrivacyPolicyView: View {
                     HStack(spacing: RoutaSpacing.sm) {
                         Image(systemName: "info.circle.fill")
                             .font(.system(size: 16))
-                            .foregroundColor(.routaAccent)
+                            .foregroundStyle(Color.routaAccent)
 
                         Text("Hesabınızı silmeniz durumunda tüm kişisel verileriniz kalıcı olarak silinir.")
                             .routaCallout()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                             .italic()
                     }
                 }
@@ -119,7 +119,7 @@ struct PrivacyPolicyView: View {
             } header: {
                 Text("VERİ KORUMASI")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Contact Section
@@ -130,7 +130,7 @@ struct PrivacyPolicyView: View {
             } header: {
                 Text("İLETİŞİM")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
         }
         .listStyle(.insetGrouped)
@@ -144,19 +144,19 @@ struct PrivacyPolicyView: View {
         VStack(alignment: .leading, spacing: RoutaSpacing.md) {
             Text(title)
                 .routaHeadline()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
 
             VStack(alignment: .leading, spacing: RoutaSpacing.xs) {
                 ForEach(items, id: \.self) { item in
                     HStack(alignment: .top, spacing: RoutaSpacing.sm) {
                         Text("•")
                             .routaBody()
-                            .foregroundColor(.routaPrimary)
+                            .foregroundStyle(Color.routaPrimary)
                             .frame(width: 12, alignment: .leading)
 
                         Text(item)
                             .routaBody()
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                     }
                 }
             }
@@ -173,17 +173,17 @@ struct PrivacyPolicyView: View {
 
                 Image(systemName: icon)
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .routaCaption1()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
 
                 Text(value)
                     .routaCallout()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
             }
 
             Spacer()

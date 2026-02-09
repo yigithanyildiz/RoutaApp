@@ -4,7 +4,7 @@ import Foundation
 // MARK: - Search View
 
 struct SearchView: View {
-    @ObservedObject var viewModel: SearchViewModel
+    @Bindable var viewModel: SearchViewModel
     @EnvironmentObject var dependencyContainer: DependencyContainer
     @State private var showingFilters = false
 
@@ -47,14 +47,14 @@ struct SearchView: View {
         .sheet(isPresented: $showingFilters) {
             SearchFiltersView(viewModel: viewModel)
         }
-        .sheet(isPresented: $viewModel.showRandomDestination) {
-            if let destination = viewModel.randomDestination {
-                RandomDestinationSheet(destination: destination) {
-                    viewModel.getRandomDestination()
-                }
-                .environmentObject(dependencyContainer)
-            }
-        }
+         .sheet(isPresented: $viewModel.showRandomDestination) {
+             if let destination = viewModel.randomDestination {
+               RandomDestinationSheet(destination: destination) {
+                     viewModel.getRandomDestination()
+                 }
+                 .environmentObject(dependencyContainer)
+             }
+         }
     }
 
     private var searchBarSection: some View {
@@ -64,7 +64,7 @@ struct SearchView: View {
                 HStack(spacing: RoutaSpacing.sm) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 18))
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
 
                     TextField("Destinasyon ara...", text: $viewModel.searchText)
                         .font(.routaBody())
@@ -87,7 +87,7 @@ struct SearchView: View {
                         }) {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.system(size: 16))
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                     }
                 }
@@ -104,7 +104,7 @@ struct SearchView: View {
                     }) {
                         Image(systemName: "slider.horizontal.3")
                             .font(.system(size: 18))
-                            .foregroundColor(.routaPrimary)
+                            .foregroundStyle(Color.routaPrimary)
                             .padding(RoutaSpacing.md)
                             .background(
                                 RoundedRectangle(cornerRadius: 16)
@@ -145,27 +145,27 @@ struct SearchView: View {
         VStack(spacing: 0) {
             Spacer()
 
-            // 3D World Globe
-            WorldGlobeView(isSpinning: $viewModel.isGlobeSpinning) {
-                viewModel.getRandomDestination()
-            }
+        
+          
+           WorldGlobeView(isSpinning: $viewModel.isGlobeSpinning) {
+               viewModel.getRandomDestination()
+          }
 
-            // Explanatory Text - very close to globe
-            VStack(spacing: RoutaSpacing.xs) {
-                Text("🎲 Nereye Gideceğine Karar Veremedin mi?")
+             VStack(spacing: RoutaSpacing.xs) {
+                 Text("🎲 Nereye Gideceğine Karar Veremedin mi?")
                     .routaTitle3()
-                    .foregroundColor(.routaText)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, RoutaSpacing.md)
-
-
+                    .foregroundStyle(Color.routaText)
+                   .multilineTextAlignment(.center)
+                     .padding(.horizontal, RoutaSpacing.md)
+            
+            
                 Text("Dünya'ya dokun, sana rastgele bir destinasyon önerelim!")
-                    .routaBody()
-                    .foregroundColor(.routaTextSecondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, RoutaSpacing.md)
-            }
-            .offset(y: -30) // Pull text up closer to globe
+                     .routaBody()
+                     .foregroundStyle(Color.routaTextSecondary)
+                     .multilineTextAlignment(.center)
+                     .padding(.horizontal, RoutaSpacing.md)
+             }
+             .offset(y: -30) // Pull text up closer to globe
 
             // Popular Destinations when empty
             if !viewModel.popularDestinations.isEmpty {
@@ -196,8 +196,9 @@ struct SearchView: View {
 
     private var searchLoadingView: some View {
         VStack(spacing: RoutaSpacing.md) {
-            ForEach(0..<3) { _ in
+            ForEach(0..<3, id: \.self) { index in
                 ShimmerListCard()
+                    .id("search-shimmer-\(index)")
             }
         }
         .padding(.horizontal, RoutaSpacing.lg)
@@ -214,17 +215,17 @@ struct SearchView: View {
 
                 Image(systemName: "exclamationmark.triangle")
                     .font(.system(size: 50))
-                    .foregroundColor(.routaError)
+                    .foregroundStyle(Color.routaError)
             }
 
             VStack(spacing: RoutaSpacing.md) {
                 Text("Arama Hatası")
                     .routaTitle2()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 Text(error.localizedDescription)
                     .routaBody()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, RoutaSpacing.lg)
             }
@@ -257,23 +258,23 @@ struct SearchView: View {
 
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 50))
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             VStack(spacing: RoutaSpacing.md) {
                 Text("Sonuç Bulunamadı")
                     .routaTitle2()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 Text("'\(viewModel.searchText)' için herhangi bir destinasyon bulunamadı")
                     .routaBody()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, RoutaSpacing.lg)
 
                 Text("Farklı anahtar kelimeler deneyebilir veya filtreleri temizleyebilirsiniz")
                     .routaCaption1()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, RoutaSpacing.xl)
             }
@@ -301,7 +302,7 @@ struct SearchView: View {
             HStack {
                 Text("\(viewModel.searchResults.count) sonuç bulundu")
                     .routaCallout()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
 
                 Spacer()
 
@@ -315,7 +316,7 @@ struct SearchView: View {
                         Image(systemName: "chevron.down")
                             .font(.system(size: 12))
                     }
-                    .foregroundColor(.routaPrimary)
+                    .foregroundStyle(Color.routaPrimary)
                 }
             }
             .padding(.horizontal, RoutaSpacing.lg)
@@ -366,7 +367,7 @@ struct CategoryFilterButton: View {
                 Text(category.name)
                     .font(.routaCaption1())
             }
-            .foregroundColor(isSelected ? .white : .routaText)
+            .foregroundStyle(isSelected ? .white : .routaText)
             .padding(.horizontal, RoutaSpacing.md)
             .padding(.vertical, RoutaSpacing.sm)
             .background(backgroundShape)
@@ -398,7 +399,7 @@ struct CountryFilterChip: View {
             Capsule()
                 .fill(isSelected ? Color.routaPrimary : Color.routaSurface)
         )
-        .foregroundColor(isSelected ? .white : .routaText)
+        .foregroundStyle(isSelected ? .white : .routaText)
     }
 }
 
@@ -412,7 +413,7 @@ struct SortOptionRow: View {
             HStack {
                 Text(option.displayName)
                     .routaCallout()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 Spacer()
 
@@ -431,7 +432,7 @@ struct SortOptionRow: View {
     private var selectionIndicator: some View {
         if isSelected {
             Image(systemName: "checkmark.circle.fill")
-                .foregroundColor(.routaPrimary)
+                .foregroundStyle(Color.routaPrimary)
         } else {
             Circle()
                 .stroke(Color.routaBorder, lineWidth: 1)
@@ -441,7 +442,7 @@ struct SortOptionRow: View {
 }
 
 struct SearchFiltersView: View {
-    @ObservedObject var viewModel: SearchViewModel
+    var viewModel: SearchViewModel
     @Environment(\.dismiss) var dismiss
 
     private var hasRecentSearches: Bool {
@@ -555,7 +556,7 @@ struct SearchFiltersView: View {
                         }
                         RoutaHapticsManager.shared.buttonTap()
                     }
-                    .foregroundColor(.routaError)
+                    .foregroundStyle(Color.routaError)
                 }
 
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -566,7 +567,7 @@ struct SearchFiltersView: View {
                         dismiss()
                         RoutaHapticsManager.shared.buttonTap()
                     }
-                    .foregroundColor(.routaPrimary)
+                    .foregroundStyle(Color.routaPrimary)
                 }
             }
         }
@@ -575,24 +576,28 @@ struct SearchFiltersView: View {
 
 // MARK: - Search View Model
 
-class SearchViewModel: ObservableObject {
-    @Published var searchText = ""
-    @Published var searchResults: [Destination] = []
-    @Published var popularDestinations: [Destination] = []
-    @Published var isLoading = false
-    @Published var error: Error?
-    @Published var hasSearched = false
-    @Published var selectedCategory = "all"
-    @Published var selectedCountry: String? = nil
-    @Published var sortOption: SearchSortOption = .relevance
-    @Published var recentSearches: [String] = []
-    @Published var isGlobeSpinning = false
-    @Published var showRandomDestination = false
-    @Published var randomDestination: Destination?
+import Observation
+
+@MainActor
+@Observable
+final class SearchViewModel {
+    var searchText = ""
+    var searchResults: [Destination] = []
+    var popularDestinations: [Destination] = []
+    var isLoading = false
+    var error: Error?
+    var hasSearched = false
+    var selectedCategory = "all"
+    var selectedCountry: String? = nil
+    var sortOption: SearchSortOption = .relevance
+    var recentSearches: [String] = []
+    var isGlobeSpinning = false
+    var showRandomDestination = false
+    var randomDestination: Destination?
 
     private let destinationRepository: DestinationRepository
-    private var searchTask: Task<Void, Never>?
-    private var debounceTask: Task<Void, Never>?
+    nonisolated(unsafe) private var searchTask: Task<Void, Never>?
+    nonisolated(unsafe) private var debounceTask: Task<Void, Never>?
     private let searchCache = NSCache<NSString, NSArray>()
     private var allDestinations: [Destination] = []
 
@@ -694,23 +699,16 @@ class SearchViewModel: ObservableObject {
             error = nil
             hasSearched = true
 
-            do {
-                if !Task.isCancelled {
-                    // Use local search if we have all destinations loaded
-                    let results = performLocalSearch(query: trimmedQuery)
+            if !Task.isCancelled {
+                // Use local search if we have all destinations loaded
+                let results = performLocalSearch(query: trimmedQuery)
 
-                    if !Task.isCancelled {
-                        searchResults = applyFiltersAndSort(results)
-                        // Cache the results
-                        searchCache.setObject(NSArray(array: results), forKey: NSString(string: queryKey))
-                        // Save to recent searches
-                        saveRecentSearch(trimmedQuery)
-                    }
-                }
-            } catch {
                 if !Task.isCancelled {
-                    self.error = error
-                    searchResults = []
+                    searchResults = applyFiltersAndSort(results)
+                    // Cache the results
+                    searchCache.setObject(NSArray(array: results), forKey: NSString(string: queryKey))
+                    // Save to recent searches
+                    saveRecentSearch(trimmedQuery)
                 }
             }
 

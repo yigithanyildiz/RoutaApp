@@ -1,17 +1,19 @@
 import Foundation
 import SwiftUI
+import Observation
 
 @MainActor
-class RouteGeneratorViewModel: ObservableObject {
-    // MARK: - Published Properties
-    @Published var generatedPlan: TravelPlan?
-    @Published var isGenerating = false
-    @Published var error: Error?
-    
+@Observable
+final class RouteGeneratorViewModel {
+    // MARK: - Observable Properties
+    var generatedPlan: TravelPlan?
+    var isGenerating = false
+    var error: Error?
+
     // Route Parameters
-    @Published var selectedDuration: Int = 3
-    @Published var selectedBudgetType: TravelPlan.BudgetType = .standard
-    @Published var numberOfPeople: Int = 1
+    var selectedDuration: Int = 3
+    var selectedBudgetType: TravelPlan.BudgetType = .standard
+    var numberOfPeople: Int = 1
     
     // MARK: - Dependencies
     private let routeRepository: RouteRepository

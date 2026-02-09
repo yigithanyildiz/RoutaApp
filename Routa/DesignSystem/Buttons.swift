@@ -167,7 +167,7 @@ struct RoutaButton: View {
                         .font(.system(size: size.fontSize, weight: .medium))
                 }
             }
-            .foregroundColor(variant.foregroundColor(isPressed: isPressed))
+            .foregroundStyle(variant.foregroundColor(isPressed: isPressed))
             .frame(height: size.height)
             .padding(.horizontal, size.horizontalPadding)
             .background(
@@ -245,7 +245,7 @@ struct RoutaIconButton: View {
         }) {
             Image(systemName: icon)
                 .font(.system(size: size.iconSize, weight: .medium))
-                .foregroundColor(variant.foregroundColor(isPressed: isPressed))
+                .foregroundStyle(variant.foregroundColor(isPressed: isPressed))
                 .frame(width: size.height, height: size.height)
                 .background(
                     Circle()
@@ -322,7 +322,7 @@ struct RoutaToggleButton: View {
         }) {
             Image(systemName: isOn ? onIcon : offIcon)
                 .font(.system(size: size.iconSize, weight: .bold))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .frame(width: size.height, height: size.height)
                 .background(
                     Circle()
@@ -403,7 +403,7 @@ struct RoutaGradientButton: View {
                         .font(.system(size: size.fontSize, weight: .semibold))
                 }
             }
-            .foregroundColor(.white)
+            .foregroundStyle(.white)
             .frame(height: size.height)
             .frame(maxWidth: .infinity)
             .background(
@@ -483,7 +483,7 @@ struct RoutaFloatingActionButton: View {
         }) {
             Image(systemName: icon)
                 .font(.system(size: size * 0.4, weight: .bold))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .frame(width: size, height: size)
                 .background(
                     Circle()
@@ -564,7 +564,7 @@ struct RoutaButtonGroup: View {
                         Text(button.title)
                             .font(.system(size: 14, weight: .medium))
                     }
-                    .foregroundColor(selectedIndex == index ? .white : .routaPrimary)
+                    .foregroundStyle(selectedIndex == index ? .white : .routaPrimary)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .background(

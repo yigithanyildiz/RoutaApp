@@ -279,14 +279,14 @@ struct CustomMapAnnotation: View {
     private var pinIcon: some View {
         Image(systemName: pinIconName)
             .font(.system(size: iconSize, weight: .bold))
-            .foregroundColor(.white)
+            .foregroundStyle(.white)
     }
     
     @ViewBuilder
     private var nameLabel: some View {
         Text(item.name)
             .routaCaption2()
-            .foregroundColor(.routaText)
+            .foregroundStyle(Color.routaText)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(labelBackground)
@@ -352,11 +352,11 @@ struct PlaceDetailCard: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(place.name)
                 .routaTitle3()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
             
             Text(place.type)
                 .routaCaption1()
-                .foregroundColor(.routaTextSecondary)
+                .foregroundStyle(Color.routaTextSecondary)
         }
     }
     
@@ -365,10 +365,10 @@ struct PlaceDetailCard: View {
         HStack(spacing: 4) {
             Image(systemName: "star.fill")
                 .font(.caption)
-                .foregroundColor(.yellow)
+                .foregroundStyle(.yellow)
             Text(ratingText)
                 .routaCaption1()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
         }
     }
     
@@ -377,7 +377,7 @@ struct PlaceDetailCard: View {
         Button(action: onClose) {
             Image(systemName: "xmark.circle.fill")
                 .font(.title2)
-                .foregroundColor(.routaTextSecondary)
+                .foregroundStyle(Color.routaTextSecondary)
         }
     }
     
@@ -385,7 +385,7 @@ struct PlaceDetailCard: View {
     private var descriptionSection: some View {
         Text(place.description)
             .routaCaption1()
-            .foregroundColor(.routaTextSecondary)
+            .foregroundStyle(Color.routaTextSecondary)
             .lineLimit(2)
     }
     
@@ -402,11 +402,11 @@ struct PlaceDetailCard: View {
     private var directionsButtonContent: some View {
         HStack {
             Image(systemName: "location.fill")
-                .foregroundColor(.blue)
+                .foregroundStyle(.blue)
             
             Text("Yol tarifi al")
                 .routaCallout()
-                .foregroundColor(.blue)
+                .foregroundStyle(.blue)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)

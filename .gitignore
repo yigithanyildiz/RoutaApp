@@ -78,3 +78,12 @@ Cache/
 # Backup files
 *.backup
 *.bak
+
+# Skills & AI Agents
+skilss/
+.agents/
+.claude/
+.codex/
+.opencode/
+
+scripts/

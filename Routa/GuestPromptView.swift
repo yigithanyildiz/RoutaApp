@@ -17,16 +17,16 @@ struct GuestPromptView: View {
                     VStack(spacing: 8) {
                         Image(systemName: "person.circle")
                             .font(.system(size: 48))
-                            .foregroundColor(.routaPrimary)
-                        
+                            .foregroundStyle(Color.routaPrimary)
+
                         Text("Sign in Required")
                             .font(.title2)
                             .fontWeight(.semibold)
-                            .foregroundColor(.routaPrimary)
-                        
+                            .foregroundStyle(Color.routaPrimary)
+
                         Text("Sign in to use this feature")
                             .font(.body)
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                             .multilineTextAlignment(.center)
                     }
                     

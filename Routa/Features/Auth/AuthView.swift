@@ -72,7 +72,7 @@ struct AuthView: View {
                     Button("Kapat") {
                         dismiss()
                     }
-                    .foregroundColor(isSignUp ? .white : .routaPrimary)
+                    .foregroundStyle(isSignUp ? .white : Color.routaPrimary)
                 }
             }
         }
@@ -127,24 +127,24 @@ struct AuthView: View {
                     Circle()
                         .fill(RoutaGradients.primaryGradient)
                         .frame(width: 100, height: 100)
-                        .routaGlow(color: .routaPrimary)
+                        .routaGlow(color: Color.routaPrimary)
                 }
                 
                 Image(systemName: isSignUp ? "star.circle.fill" : "person.circle.fill")
                     .font(.system(size: 50, weight: .light))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
-            
+
             // Title and subtitle
             VStack(spacing: 8) {
                 Text(isSignUp ? "Maceraya Başla!" : "Tekrar Hoş Geldin!")
                     .font(.system(size: 32, weight: .bold, design: .rounded))
-                    .foregroundColor(isSignUp ? .white : .routaPrimary)
+                    .foregroundStyle(isSignUp ? .white : Color.routaPrimary)
                     .multilineTextAlignment(.center)
-                
+
                 Text(isSignUp ? "Routa ailesine katıl ve dünyanın harikalarını keşfet" : "Hesabına giriş yaparak rotalarına devam et")
                     .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(isSignUp ? .white.opacity(0.9) : .routaTextSecondary)
+                    .foregroundStyle(isSignUp ? .white.opacity(0.9) : Color.routaTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 20)
             }
@@ -222,7 +222,7 @@ struct AuthView: View {
                         
                         Text("Kullanım Koşulları ve Gizlilik Politikası'nı kabul ediyorum")
                             .font(.caption)
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                         
                         Spacer()
                     }
@@ -246,7 +246,7 @@ struct AuthView: View {
                         // Handle forgot password
                     }
                     .font(.callout)
-                    .foregroundColor(.routaPrimary)
+                    .foregroundStyle(Color.routaPrimary)
                 }
                 
                 // Social login buttons (prepared but inactive)
@@ -258,7 +258,7 @@ struct AuthView: View {
                                 .frame(height: 1)
                             Text("veya")
                                 .font(.caption)
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                             Rectangle()
                                 .fill(Color.routaBorder)
                                 .frame(height: 1)
@@ -294,7 +294,7 @@ struct AuthView: View {
                     
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 60))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .routaPulse(minScale: 0.95, maxScale: 1.05, duration: 1.0)
                 }
                 
@@ -302,11 +302,11 @@ struct AuthView: View {
                     Text("Başarıyla " + (isSignUp ? "kayıt oldunuz!" : "giriş yapıldı!"))
                         .font(.title2)
                         .fontWeight(.bold)
-                        .foregroundColor(.routaSuccess)
+                        .foregroundStyle(Color.routaSuccess)
                     
                     Text(isSignUp ? "Routa'ya hoş geldiniz!" : "Rotalarınıza devam edebilirsiniz")
                         .font(.body)
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
             }
         }
@@ -324,7 +324,7 @@ struct AuthView: View {
                     RoutaLoadingView(size: 60)
                     Text(isSignUp ? "Hesabınız oluşturuluyor..." : "Giriş yapılıyor...")
                         .font(.callout)
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
             }
             .frame(width: 200, height: 120)
@@ -497,12 +497,12 @@ struct AuthTextField: View {
             Text(title)
                 .font(.callout)
                 .fontWeight(.medium)
-                .foregroundColor(.routaPrimary)
+                .foregroundStyle(Color.routaPrimary)
             
             HStack {
                 Image(systemName: icon)
                     .font(.system(size: 16))
-                    .foregroundColor(error != nil ? .routaError : (focused ? .routaPrimary : .routaTextSecondary))
+                    .foregroundStyle(error != nil ? Color.routaError : (focused ? Color.routaPrimary : Color.routaTextSecondary))
                     .frame(width: 20)
                 
                 TextField(placeholder, text: $text)
@@ -529,7 +529,7 @@ struct AuthTextField: View {
             if let error = error {
                 Text(error)
                     .font(.caption)
-                    .foregroundColor(.routaError)
+                    .foregroundStyle(Color.routaError)
             }
         }
     }
@@ -549,12 +549,12 @@ struct AuthPasswordField: View {
             Text(title)
                 .font(.callout)
                 .fontWeight(.medium)
-                .foregroundColor(.routaPrimary)
+                .foregroundStyle(Color.routaPrimary)
             
             HStack {
                 Image(systemName: "lock.fill")
                     .font(.system(size: 16))
-                    .foregroundColor(error != nil ? .routaError : (focused ? .routaPrimary : .routaTextSecondary))
+                    .foregroundStyle(error != nil ? Color.routaError : (focused ? Color.routaPrimary : Color.routaTextSecondary))
                     .frame(width: 20)
                 
                 Group {
@@ -572,7 +572,7 @@ struct AuthPasswordField: View {
                 }) {
                     Image(systemName: showPassword ? "eye.slash.fill" : "eye.fill")
                         .font(.system(size: 16))
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
             }
             .padding(.horizontal, 16)
@@ -593,7 +593,7 @@ struct AuthPasswordField: View {
             if let error = error {
                 Text(error)
                     .font(.caption)
-                    .foregroundColor(.routaError)
+                    .foregroundStyle(Color.routaError)
             }
         }
     }
@@ -616,7 +616,7 @@ struct SocialLoginButton: View {
                     .font(.callout)
                     .fontWeight(.medium)
             }
-            .foregroundColor(color)
+            .foregroundStyle(color)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
             .background(

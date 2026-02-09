@@ -79,7 +79,7 @@ extension View {
         haptic: RoutaHapticType = .buttonTap
     ) -> some View {
         self.onTapHaptic(haptic) {}
-            .foregroundColor(variant.foregroundColor())
+            .foregroundStyle(variant.foregroundColor())
             .frame(height: size.height)
             .padding(.horizontal, size.horizontalPadding)
             .background(

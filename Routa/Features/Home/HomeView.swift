@@ -2,7 +2,7 @@
 import SwiftUI
 import Foundation
 struct HomeView: View {
-    @ObservedObject var viewModel: HomeViewModel
+    var viewModel: HomeViewModel
     @EnvironmentObject var dependencyContainer: DependencyContainer
     @Binding var selectedTab: Int
     @State private var selectedCategory = "all"
@@ -18,13 +18,51 @@ struct HomeView: View {
         ("nature", "Doğa", "leaf")
     ]
     
+    // MARK: - Filtered Destinations
+    private var filteredDestinations: [Destination] {
+        guard selectedCategory != "all" else {
+            return viewModel.allDestinations
+        }
+        
+        return viewModel.allDestinations.filter { destination in
+            // Check travelStyle array
+            if let styles = destination.travelStyle {
+                if styles.contains(where: { $0.lowercased().contains(selectedCategory) }) {
+                    return true
+                }
+            }
+            
+            // Check bestFor array
+            if let bestFor = destination.bestFor {
+                if bestFor.contains(where: { $0.lowercased().contains(selectedCategory) }) {
+                    return true
+                }
+            }
+            
+            // Check description for keywords
+            let keywords: [String: [String]] = [
+                "historical": ["tarihi", "historical", "tarih", "antik", "ancient", "müze", "museum"],
+                "beach": ["sahil", "beach", "deniz", "sea", "plaj", "koy", "coastal"],
+                "nature": ["doğa", "nature", "orman", "forest", "dağ", "mountain", "göl", "lake", "yayla"]
+            ]
+            
+            if let categoryKeywords = keywords[selectedCategory] {
+                let descLower = destination.description.lowercased()
+                let nameLower = destination.name.lowercased()
+                return categoryKeywords.contains { descLower.contains($0) || nameLower.contains($0) }
+            }
+            
+            return false
+        }
+    }
+    
     var body: some View {
         ScrollView {
             LazyVStack(spacing: RoutaSpacing.xl, pinnedViews: []) {
                 headerSection
                 searchBarSection
-                categorySection
                 popularDestinationsSection
+                categorySection
                 allDestinationsSection
             }
             .padding(.bottom, LayoutConstants.tabBarHeight)
@@ -49,11 +87,11 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Merhaba Gezgin! 👋")
                         .routaHeadline()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
 
                     Text("Bugün nereyi keşfetmek istersin?")
                         .routaBody()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
 
                 Spacer()
@@ -76,11 +114,11 @@ struct HomeView: View {
             HStack(spacing: RoutaSpacing.md) {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 18))
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                 
                 Text("Destinasyon ara...")
                     .routaBody()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                 
                 Spacer()
             }
@@ -105,7 +143,12 @@ struct HomeView: View {
                         icon: category.2,
                         isSelected: selectedCategory == category.0
                     ) {
-                        selectedCategory = category.0
+                        // Toggle: tekrar tıklanınca filtreyi kaldır
+                        if selectedCategory == category.0 && category.0 != "all" {
+                            selectedCategory = "all"
+                        } else {
+                            selectedCategory = category.0
+                        }
                         RoutaHapticsManager.shared.selection()
                     }
                     .id(category.0)
@@ -138,15 +181,15 @@ struct HomeView: View {
                 .padding(.horizontal, RoutaSpacing.lg)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: RoutaSpacing.md) {
+                    LazyHStack(spacing: RoutaSpacing.md) {
                         ForEach(viewModel.popularDestinations) { destination in
-                            NavigationLink(destination: ModernDestinationDetailView(destination: destination).environmentObject(dependencyContainer)) {
+                            NavigationLink {
+                                ModernDestinationDetailView(destination: destination)
+                                    .environmentObject(dependencyContainer)
+                            } label: {
                                 ModernDestinationCard(destination: destination)
                             }
-                            .buttonStyle(PlainButtonStyle())
-                            .simultaneousGesture(TapGesture().onEnded {
-                                RoutaHapticsManager.shared.selection()
-                            })
+                            .buttonStyle(.plain)
                             .id(destination.id)
                         }
                     }
@@ -159,26 +202,39 @@ struct HomeView: View {
     // MARK: - All Destinations Section
     private var allDestinationsSection: some View {
         VStack(alignment: .leading, spacing: RoutaSpacing.md) {
-            SectionHeader(title: "Tüm Destinasyonlar")
+            SectionHeader(title: selectedCategory == "all" ? "Tüm Destinasyonlar" : "\(categories.first { $0.0 == selectedCategory }?.1 ?? "") Destinasyonlar")
                 .padding(.horizontal, RoutaSpacing.lg)
             
             if viewModel.isLoadingAll {
                 VStack(spacing: RoutaSpacing.md) {
-                    ForEach(0..<3) { _ in
+                    ForEach(0..<3, id: \.self) { index in
                         ShimmerListCard()
+                            .id("shimmer-list-\(index)")
                     }
                 }
                 .padding(.horizontal, RoutaSpacing.lg)
+            } else if filteredDestinations.isEmpty {
+                // Empty state for filtered results
+                VStack(spacing: 12) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 40))
+                        .foregroundStyle(Color.routaTextSecondary)
+                    Text("Bu kategoride destinasyon bulunamadı")
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color.routaTextSecondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 40)
             } else {
                 LazyVStack(spacing: RoutaSpacing.md) {
-                    ForEach(viewModel.allDestinations) { destination in
-                        NavigationLink(destination: ModernDestinationDetailView(destination: destination).environmentObject(dependencyContainer)) {
+                    ForEach(filteredDestinations) { destination in
+                        NavigationLink {
+                            ModernDestinationDetailView(destination: destination)
+                                .environmentObject(dependencyContainer)
+                        } label: {
                             ModernDestinationListCard(destination: destination)
                         }
-                        .buttonStyle(PlainButtonStyle())
-                        .simultaneousGesture(TapGesture().onEnded {
-                            RoutaHapticsManager.shared.selection()
-                        })
+                        .buttonStyle(.plain)
                         .id(destination.id)
                     }
                 }
@@ -212,7 +268,7 @@ struct CategoryPill: View {
                 Text(title)
                     .font(.routaCaption1())
             }
-            .foregroundColor(isSelected ? .white : .routaText)
+            .foregroundStyle(isSelected ? .white : .routaText)
             .padding(.horizontal, RoutaSpacing.md)
             .padding(.vertical, RoutaSpacing.sm)
             .background(
@@ -243,7 +299,7 @@ struct SectionHeader: View {
                 Button(action: action) {
                     Text(actionTitle)
                         .font(.routaCaption1())
-                        .foregroundColor(.routaPrimary)
+                        .foregroundStyle(Color.routaPrimary)
                 }
             }
         }
@@ -252,7 +308,6 @@ struct SectionHeader: View {
 
 struct ModernDestinationCard: View {
     let destination: Destination
-    @State private var isPressed = false
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -278,7 +333,7 @@ struct ModernDestinationCard: View {
                     HStack(spacing: RoutaSpacing.sm) {
                         Label(destination.country, systemImage: "mappin.circle.fill")
                             .font(.routaCaption1())
-                            .foregroundColor(.white.opacity(0.9))
+                            .foregroundStyle(.white.opacity(0.9))
                         
                         Spacer()
                         
@@ -300,72 +355,77 @@ struct ModernDestinationCard: View {
                 .padding(RoutaSpacing.md)
             }
             .frame(width: 280, height: 180)
-            .cornerRadius(20)
-            
-  
+            .clipShape(.rect(cornerRadius: 20))
         }
         .background(
             RoundedRectangle(cornerRadius: 24)
                 .fill(Color.routaCard)
         )
-        .scaleEffect(isPressed ? 0.97 : 1.0)
-        .animation(.easeInOut(duration: 0.15), value: isPressed)
+        // Static shadow for better performance
+        .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
     }
 }
 
 struct ModernDestinationListCard: View {
     let destination: Destination
-    @State private var isPressed = false
     
     var body: some View {
-        HStack(spacing: RoutaSpacing.md) {
+        HStack(spacing: 14) {
             // Image
             CustomAsyncImage(url: destination.imageURL, aspectRatio: 1.0, quality: .thumbnail)
-                .frame(width: 100, height: 100)
-                .cornerRadius(16)
+                .frame(width: 90, height: 90)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
             
             // Content
-            VStack(alignment: .leading, spacing: RoutaSpacing.xs) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(destination.name)
-                    .routaHeadline()
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color.routaText)
+                    .lineLimit(1)
                 
-                Label(destination.country, systemImage: "mappin")
-                    .font(.routaCallout())
-                    .foregroundColor(.routaTextSecondary)
-                
-                // Tags
-                HStack(spacing: RoutaSpacing.xs) {
-                    Tag(text: destination.currency, icon: "dollarsign.circle", color: .green)
-                    Tag(text: destination.language, icon: "bubble.left", color: .blue)
+                HStack(spacing: 4) {
+                    Image(systemName: "mappin.circle.fill")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.routaPrimary)
+                    Text(destination.country)
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
                 
-                // Popular months
-                HStack(spacing: 4) {
-                    Image(systemName: "calendar")
-                        .font(.system(size: 12))
-                        .foregroundColor(.routaTextSecondary)
+                // Info tags
+                HStack(spacing: 10) {
+                    HStack(spacing: 3) {
+                        Image(systemName: "dollarsign.circle.fill")
+                            .font(.system(size: 11))
+                        Text(destination.currency)
+                            .font(.system(size: 12, weight: .medium))
+                    }
+                    .foregroundStyle(.green)
                     
-                    Text(destination.popularMonths.prefix(2).joined(separator: ", "))
-                        .routaCaption1()
-                        .foregroundColor(.routaTextSecondary)
+                    HStack(spacing: 3) {
+                        Image(systemName: "bubble.left.fill")
+                            .font(.system(size: 11))
+                        Text(destination.language)
+                            .font(.system(size: 12, weight: .medium))
+                    }
+                    .foregroundStyle(.blue)
                 }
             }
             
-            Spacer()
+            Spacer(minLength: 0)
             
             // Arrow
             Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .medium))
-                .foregroundColor(.routaTextSecondary)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color.routaTextSecondary.opacity(0.6))
         }
-        .padding(RoutaSpacing.md)
+        .padding(14)
         .background(
             RoundedRectangle(cornerRadius: 16)
                 .fill(Color.routaCard)
+                .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 2)
         )
-        .routaShadow(isPressed ? .subtle : .low)
-        .scaleEffect(isPressed ? 0.98 : 1.0)
-        .animation(.easeInOut(duration: 0.15), value: isPressed)
+        .drawingGroup()
     }
 }
 
@@ -378,10 +438,10 @@ struct WeatherBadge: View {
         HStack(spacing: 2) {
             Image(systemName: icon)
                 .font(.system(size: 12))
-                .foregroundColor(color)
+                .foregroundStyle(color)
             Text("\(temp)°")
                 .font(.routaCaption1())
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
         }
         .padding(.horizontal, RoutaSpacing.xs)
         .padding(.vertical, 2)
@@ -404,7 +464,7 @@ struct Tag: View {
             Text(text)
                 .font(.routaCaption2())
         }
-        .foregroundColor(color)
+        .foregroundStyle(color)
         .padding(.horizontal, RoutaSpacing.xs)
         .padding(.vertical, 2)
         .background(
@@ -420,7 +480,7 @@ struct ShimmerLoadingView: View {
     
     var body: some View {
         HStack(spacing: RoutaSpacing.md) {
-            ForEach(0..<2) { _ in
+            ForEach(0..<2, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 20)
                     .fill(Color.routaSurface)
                     .frame(width: 280, height: 220)
@@ -512,15 +572,15 @@ struct EmptyStateCard: View {
         VStack(spacing: RoutaSpacing.md) {
             Image(systemName: icon)
                 .font(.system(size: 48))
-                .foregroundColor(.routaTextSecondary)
+                .foregroundStyle(Color.routaTextSecondary)
             
             Text(title)
                 .routaHeadline()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
             
             Text(description)
                 .routaBody()
-                .foregroundColor(.routaTextSecondary)
+                .foregroundStyle(Color.routaTextSecondary)
                 .multilineTextAlignment(.center)
         }
         .padding(RoutaSpacing.xl)

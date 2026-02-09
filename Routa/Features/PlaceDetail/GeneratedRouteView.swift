@@ -56,7 +56,7 @@ struct GeneratedRouteView: View {
                         Text(travelPlan.budgetType.displayName)
                     }
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.secondary)
                 }
                 
                 Spacer()
@@ -74,7 +74,7 @@ struct GeneratedRouteView: View {
                     Text("₺\(Int(travelPlan.totalBudget.total))")
                         .font(.title3)
                         .fontWeight(.bold)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(Color.blue)
                 }
                 
                 // Budget categories
@@ -87,11 +87,11 @@ struct GeneratedRouteView: View {
             }
             .padding()
             .background(Color(.systemGray6))
-            .cornerRadius(12)
+            .clipShape(.rect(cornerRadius: 12))
         }
         .padding()
     }
-    
+
     // MARK: - Day Selector Section
     private var daySelectorSection: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -107,8 +107,8 @@ struct GeneratedRouteView: View {
                         }
                         .frame(width: 60, height: 60)
                         .background(selectedDay == day ? Color.blue : Color(.systemGray6))
-                        .foregroundColor(selectedDay == day ? .white : .primary)
-                        .cornerRadius(12)
+                        .foregroundStyle(selectedDay == day ? .white : .primary)
+                        .clipShape(.rect(cornerRadius: 12))
                     }
                 }
             }
@@ -163,15 +163,15 @@ struct GeneratedRouteView: View {
                 Spacer()
                 Text("₺\(Int(dayPlan.estimatedCost))")
                     .font(.headline)
-                    .foregroundColor(.blue)
+                    .foregroundStyle(Color.blue)
             }
             .padding()
             .background(Color.blue.opacity(0.1))
-            .cornerRadius(12)
+            .clipShape(.rect(cornerRadius: 12))
             .padding(.horizontal)
         }
     }
-    
+
     // MARK: - Save Button
     private var saveButton: some View {
         Button(action: onSave) {
@@ -188,9 +188,9 @@ struct GeneratedRouteView: View {
                     endPoint: .bottomTrailing
                 )
             )
-            .foregroundColor(.white)
+            .foregroundStyle(.white)
             .fontWeight(.semibold)
-            .cornerRadius(12)
+            .clipShape(.rect(cornerRadius: 12))
         }
         .padding(.horizontal)
         .padding(.top, 20)
@@ -207,12 +207,12 @@ struct BudgetCategoryView: View {
         HStack {
             Image(systemName: icon)
                 .font(.caption)
-                .foregroundColor(.blue)
+                .foregroundStyle(Color.blue)
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.secondary)
                 Text("₺\(Int(amount))")
                     .font(.subheadline)
                     .fontWeight(.semibold)
@@ -222,7 +222,7 @@ struct BudgetCategoryView: View {
         }
         .padding(8)
         .background(Color.blue.opacity(0.05))
-        .cornerRadius(8)
+        .clipShape(.rect(cornerRadius: 8))
     }
 }
 
@@ -237,7 +237,7 @@ struct PlaceCard: View {
                 .font(.title2)
                 .frame(width: 50, height: 50)
                 .background(Color(.systemGray6))
-                .cornerRadius(10)
+                .clipShape(.rect(cornerRadius: 10))
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(place.name)
@@ -247,12 +247,12 @@ struct PlaceCard: View {
                 HStack {
                     Label("\(place.visitDuration) dk", systemImage: "clock")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
                     
                     if let fee = place.entranceFee, fee > 0 {
                         Label("₺\(Int(fee))", systemImage: "ticket")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
             }
@@ -261,11 +261,11 @@ struct PlaceCard: View {
             
             Image(systemName: "chevron.right")
                 .font(.caption)
-                .foregroundColor(.gray)
+                .foregroundStyle(Color.gray)
         }
         .padding()
         .background(Color(.systemGray6))
-        .cornerRadius(12)
+        .clipShape(.rect(cornerRadius: 12))
     }
 }
 
@@ -278,15 +278,15 @@ struct MealCard: View {
             // Meal type icon
             Image(systemName: mealIcon)
                 .font(.title3)
-                .foregroundColor(.orange)
+                .foregroundStyle(Color.orange)
                 .frame(width: 40, height: 40)
                 .background(Color.orange.opacity(0.1))
-                .cornerRadius(8)
+                .clipShape(.rect(cornerRadius: 8))
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(meal.type.displayName)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.secondary)
                 
                 Text(meal.restaurant.name)
                     .font(.subheadline)
@@ -297,11 +297,11 @@ struct MealCard: View {
                         .font(.caption)
                     
                     Text("•")
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
                     
                     Text(String(repeating: "$", count: meal.restaurant.priceRange))
                         .font(.caption)
-                        .foregroundColor(.green)
+                        .foregroundStyle(Color.green)
                 }
             }
             
@@ -310,13 +310,13 @@ struct MealCard: View {
             Text("₺\(Int(meal.estimatedCost))")
                 .font(.subheadline)
                 .fontWeight(.medium)
-                .foregroundColor(.blue)
+                .foregroundStyle(Color.blue)
         }
         .padding()
         .background(Color(.systemGray6))
-        .cornerRadius(12)
+        .clipShape(.rect(cornerRadius: 12))
     }
-    
+
     private var mealIcon: String {
         switch meal.type {
         case .breakfast: return "sun.horizon.fill"
@@ -341,7 +341,7 @@ struct AccommodationCard: View {
                     
                     Text(accommodation.type.displayName)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
                 }
                 
                 Spacer()
@@ -349,11 +349,11 @@ struct AccommodationCard: View {
                 VStack(alignment: .trailing, spacing: 4) {
                     Text("₺\(Int(accommodation.pricePerNight))")
                         .font(.headline)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(Color.blue)
                     
                     Text("/ gece")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
                 }
             }
             
@@ -366,15 +366,15 @@ struct AccommodationCard: View {
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(Color.blue.opacity(0.1))
-                            .foregroundColor(.blue)
-                            .cornerRadius(4)
+                            .foregroundStyle(Color.blue)
+                            .clipShape(.rect(cornerRadius: 4))
                     }
                 }
             }
         }
         .padding()
         .background(Color(.systemGray6))
-        .cornerRadius(12)
+        .clipShape(.rect(cornerRadius: 12))
     }
 }
 

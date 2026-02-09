@@ -46,7 +46,6 @@ struct ModernDestinationDetailView: View {
                     }
                     .padding(.bottom, LayoutConstants.tabBarHeight)
                 }
-                .topScrollBlur()
                 
                 // Navigation Overlay
                 navigationOverlay
@@ -54,12 +53,13 @@ struct ModernDestinationDetailView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
-        .sheet(isPresented: $showRouteGenerator) {
-            RouteGeneratorView(
-                destination: destination,
-                routeRepository: dependencyContainer.routeRepository
-            )
-        }
+        // MARK: - Route Generator Feature (Temporarily Disabled)
+        // .sheet(isPresented: $showRouteGenerator) {
+        //     RouteGeneratorView(
+        //         destination: destination,
+        //         routeRepository: dependencyContainer.routeRepository
+        //     )
+        // }
         .sheet(isPresented: $showFullScreenMap) {
             DestinationMapView(destination: destination)
         }
@@ -92,7 +92,7 @@ struct ModernDestinationDetailView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(destination.name)
                     .font(.routaTitle1(.bold))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 
                 HStack(spacing: 12) {
                     HStack(spacing: 6) {
@@ -100,7 +100,7 @@ struct ModernDestinationDetailView: View {
                         Text(destination.country)
                     }
                     .font(.headline)
-                    .foregroundColor(Color.white.opacity(0.9))
+                    .foregroundStyle(Color.white.opacity(0.9))
                     
                     Spacer()
                     
@@ -138,7 +138,7 @@ struct ModernDestinationDetailView: View {
                     Image(systemName: "chevron.left")
                         .font(.title2)
                         .fontWeight(.semibold)
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .frame(width: 44, height: 44)
                         .background(
                             Circle()
@@ -167,7 +167,7 @@ struct ModernDestinationDetailView: View {
                     } label: {
                         Image(systemName: "square.and.arrow.up")
                             .font(.title2)
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .frame(width: 44, height: 44)
                             .background(
                                 Circle()
@@ -197,11 +197,11 @@ struct ModernDestinationDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Genel Bakış")
                     .routaTitle2()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
                 
                 Text(destination.description)
                     .routaBody()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 
                 HStack(spacing: 8) {
@@ -226,7 +226,7 @@ struct ModernDestinationDetailView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Popüler Yerler")
                 .routaTitle2()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
             
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
@@ -250,18 +250,18 @@ struct ModernDestinationDetailView: View {
                 HStack {
                     Image(systemName: "calendar.circle.fill")
                         .font(.title2)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(Color.blue)
                     
                     Text("En İyi Ziyaret Zamanı")
                         .routaTitle3()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
                 }
                 
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
                     ForEach(destination.popularMonths, id: \.self) { month in
                         Text(month)
                             .font(.routaCaption1(.bold))
-                            .foregroundColor(Color.white)
+                            .foregroundStyle(Color.white)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .frame(maxWidth: 75) // Bu satırı ekle
@@ -283,22 +283,22 @@ struct ModernDestinationDetailView: View {
                 HStack {
                     Image(systemName: "cloud.sun.fill")
                         .font(.title2)
-                        .foregroundColor(Color.white)
+                        .foregroundStyle(Color.white)
                     
                     Text("İklim Bilgisi")
                         .routaTitle3()
-                        .foregroundColor(Color.white)
+                        .foregroundStyle(Color.white)
                 }
                 
                 HStack(spacing: 12) {
                     VStack(spacing: 4) {
                         Text("YAZ")
                             .routaCaption1()
-                            .foregroundColor(Color.white.opacity(0.8))
+                            .foregroundStyle(Color.white.opacity(0.8))
                         
                         Text("\(destination.averageTemperature.summer)°C")
                             .routaTitle2()
-                            .foregroundColor(Color.white)
+                            .foregroundStyle(Color.white)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(12)
@@ -310,11 +310,11 @@ struct ModernDestinationDetailView: View {
                     VStack(spacing: 4) {
                         Text("KIŞ")
                             .routaCaption1()
-                            .foregroundColor(Color.white.opacity(0.8))
+                            .foregroundStyle(Color.white.opacity(0.8))
                         
                         Text("\(destination.averageTemperature.winter)°C")
                             .routaTitle2()
-                            .foregroundColor(Color.white)
+                            .foregroundStyle(Color.white)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(12)
@@ -333,7 +333,7 @@ struct ModernDestinationDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Hızlı Bilgiler")
                     .routaTitle3()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
                 
                 VStack(spacing: 8) {
                     QuickFactRow(
@@ -368,11 +368,11 @@ struct ModernDestinationDetailView: View {
                 HStack {
                     Image(systemName: "map.fill")
                         .font(.title2)
-                        .foregroundColor(.routaPrimary)
+                        .foregroundStyle(Color.routaPrimary)
                     
                     Text("Konum ve Popüler Yerler")
                         .routaTitle3()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
                 }
                 
                 // Mini Map Preview
@@ -393,7 +393,7 @@ struct ModernDestinationDetailView: View {
                         MapUserLocationButton()
                     }
                     .frame(height: 200)
-                    .cornerRadius(12)
+                    .clipShape(.rect(cornerRadius: 12))
                     .disabled(true)
                     .onAppear {
                         mapCameraPosition = MapCameraPosition.region(
@@ -416,7 +416,7 @@ struct ModernDestinationDetailView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Popüler Yerler")
                         .routaCallout()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                     
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: 8) {
                         ForEach(Array(destination.popularPlaces.prefix(4)), id: \.id) { place in
@@ -427,7 +427,7 @@ struct ModernDestinationDetailView: View {
                                 
                                 Text(place.name)
                                     .routaCaption1()
-                                    .foregroundColor(.routaText)
+                                    .foregroundStyle(Color.routaText)
                                     .lineLimit(1)
                                 
                                 Spacer()
@@ -435,10 +435,10 @@ struct ModernDestinationDetailView: View {
                                 HStack(spacing: 2) {
                                     Image(systemName: "star.fill")
                                         .font(.caption2)
-                                        .foregroundColor(.yellow)
+                                        .foregroundStyle(Color.yellow)
                                     Text(String(format: "%.1f", place.rating))
                                         .routaCaption2()
-                                        .foregroundColor(.routaTextSecondary)
+                                        .foregroundStyle(Color.routaTextSecondary)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -452,11 +452,11 @@ struct ModernDestinationDetailView: View {
                 } label: {
                     HStack {
                         Image(systemName: "map.fill")
-                            .foregroundColor(.blue)
+                            .foregroundStyle(Color.blue)
                         
                         Text("Haritayı Görüntüle")
                             .routaCallout()  // Sadece Text'e uygula
-                            .foregroundColor(.blue)  // Geçici olarak .blue kullan
+                            .foregroundStyle(Color.blue)  // Geçici olarak .blue kullan
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -469,29 +469,29 @@ struct ModernDestinationDetailView: View {
         }
     }
     
-    // MARK: - Create Route Button Section
+    // MARK: - Create Route Button Section (Temporarily Disabled)
     private var createRouteButtonSection: some View {
         VStack(spacing: 16) {
-   
 
-            Button {
-                showRouteGenerator = true
-            } label: {
-                HStack {
-                    Image(systemName: "map.fill")
-                        .font(.title2)
-                    Text("Rota Oluştur")
-                        .routaHeadline()
-                }
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(RoutaGradients.primaryGradient)
-                )
-            }
-            .routaShadow(.medium)
+            // MARK: - Route Generator Button (Temporarily Disabled)
+            // Button {
+            //     showRouteGenerator = true
+            // } label: {
+            //     HStack {
+            //         Image(systemName: "map.fill")
+            //             .font(.title2)
+            //         Text("Rota Oluştur")
+            //             .routaHeadline()
+            //     }
+            //     .foregroundStyle(.white)
+            //     .frame(maxWidth: .infinity)
+            //     .padding(.vertical, 16)
+            //     .background(
+            //         RoundedRectangle(cornerRadius: 12)
+            //             .fill(RoutaGradients.primaryGradient)
+            //     )
+            // }
+            // .routaShadow(.medium)
         }
         .padding(.top, 8)
     }
@@ -511,7 +511,7 @@ struct InfoPill: View {
             Text(text)
                 .routaCaption1()
         }
-        .foregroundColor(color)
+        .foregroundStyle(color)
         .padding(.horizontal, RoutaSpacing.sm)
         .padding(.vertical, RoutaSpacing.xs)
         .background(
@@ -528,19 +528,18 @@ struct ModernPlaceCard: View {
         VStack(alignment: .leading, spacing: 8) {
             CustomAsyncImage(url: popularPlace.imageURL, aspectRatio: 4/3)
                 .frame(width: 160, height: 120)
-                .cornerRadius(12)
-                .clipped()
+                .clipShape(.rect(cornerRadius: 12))
                 .overlay(
                     HStack {
                         Spacer()
                         VStack {
                             HStack(spacing: 4) {
                                 Image(systemName: "star.fill")
-                                    .foregroundColor(.yellow)
+                                    .foregroundStyle(Color.yellow)
                                     .font(.caption2)
                                 Text(String(format: "%.1f", popularPlace.rating))
                                     .routaCaption2()
-                                    .foregroundColor(Color.white)
+                                    .foregroundStyle(Color.white)
                             }
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -557,12 +556,12 @@ struct ModernPlaceCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(popularPlace.name)
                     .routaCaption1()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
                     .lineLimit(1)
                 
                 Text(popularPlace.type)
                     .routaCaption2()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .lineLimit(1)
             }
             .frame(width: 160, alignment: .leading)
@@ -581,18 +580,18 @@ struct QuickFactRow: View {
     var body: some View {
         HStack {
             Image(systemName: icon)
-                .foregroundColor(color)
+                .foregroundStyle(color)
                 .frame(width: 20)
             
             Text(title)
                 .routaCallout()
-                .foregroundColor(.routaTextSecondary)
+                .foregroundStyle(Color.routaTextSecondary)
             
             Spacer()
             
             Text(value)
                 .routaCallout()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
                 .fontWeight(.medium)
                 .multilineTextAlignment(.trailing)
         }

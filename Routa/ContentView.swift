@@ -54,17 +54,17 @@ struct ContentView: View {
 // MARK: - View Containers for Dependency Injection
 struct HomeViewContainer: View {
     let dependencyContainer: DependencyContainer
-    @StateObject private var viewModel: HomeViewModel
+    @State private var viewModel: HomeViewModel
     @Binding var selectedTab: Int
-    
+
     init(dependencyContainer: DependencyContainer, selectedTab: Binding<Int>) {
         self.dependencyContainer = dependencyContainer
         self._selectedTab = selectedTab
-        _viewModel = StateObject(wrappedValue: HomeViewModel(
+        self._viewModel = State(wrappedValue: HomeViewModel(
             destinationRepository: dependencyContainer.destinationRepository
         ))
     }
-    
+
     var body: some View {
         HomeView(viewModel: viewModel, selectedTab: $selectedTab)
     }
@@ -73,11 +73,11 @@ struct HomeViewContainer: View {
 // MARK: - Search View Container
 struct SearchViewContainer: View {
     let dependencyContainer: DependencyContainer
-    @StateObject private var viewModel: SearchViewModel
+    @State private var viewModel: SearchViewModel
 
     init(dependencyContainer: DependencyContainer) {
         self.dependencyContainer = dependencyContainer
-        _viewModel = StateObject(wrappedValue: SearchViewModel(
+        self._viewModel = State(wrappedValue: SearchViewModel(
             destinationRepository: dependencyContainer.destinationRepository
         ))
     }
@@ -92,16 +92,16 @@ struct SearchViewContainer: View {
 
 struct ProfileViewContainer: View {
     let dependencyContainer: DependencyContainer
-    @StateObject private var viewModel: ProfileViewModel
-    
+    @State private var viewModel: ProfileViewModel
+
     init(dependencyContainer: DependencyContainer) {
         self.dependencyContainer = dependencyContainer
-        _viewModel = StateObject(wrappedValue: ProfileViewModel(
+        self._viewModel = State(wrappedValue: ProfileViewModel(
             destinationRepository: dependencyContainer.destinationRepository,
             routeRepository: dependencyContainer.routeRepository
         ))
     }
-    
+
     var body: some View {
         ProfileView(viewModel: viewModel)
             .environmentObject(dependencyContainer)

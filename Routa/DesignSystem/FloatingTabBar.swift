@@ -79,13 +79,13 @@ struct TabItemView: View {
                 // Icon without background circle
                 Image(systemName: isSelected ? item.selectedIcon : item.icon)
                     .font(.system(size: 20, weight: .medium))
-                    .foregroundColor(isSelected ? .routaPrimary : .routaTextSecondary)
+                    .foregroundStyle(isSelected ? Color.routaPrimary : Color.routaTextSecondary)
                     .scaleEffect(isPressed ? 0.9 : 1.0)
                 
                 // Title
                 Text(item.title)
                     .font(.routaCaption1(.medium))
-                    .foregroundColor(isSelected ? .routaPrimary : .routaTextSecondary)
+                    .foregroundStyle(isSelected ? Color.routaPrimary : Color.routaTextSecondary)
                     .scaleEffect(isSelected ? 1.0 : 0.9)
             }
         }
@@ -146,7 +146,7 @@ struct FloatingTabBarWithCenter: View {
             }) {
                 Image(systemName: centerIcon)
                     .font(.system(size: 24, weight: .bold))
-                    .foregroundColor(Color(UIColor.systemBackground))
+                    .foregroundStyle(Color(UIColor.systemBackground))
                     .frame(width: 56, height: 56)
                     .background(
                         Circle()
@@ -217,7 +217,7 @@ struct MinimalFloatingTabBar: View {
                     VStack(spacing: 6) {
                         Image(systemName: selectedTab == item.tag ? item.selectedIcon : item.icon)
                             .font(.system(size: 22, weight: .medium))
-                            .foregroundColor(selectedTab == item.tag ? .routaPrimary : .routaTextSecondary)
+                            .foregroundStyle(selectedTab == item.tag ? Color.routaPrimary : Color.routaTextSecondary)
                         
                         if selectedTab == item.tag {
                             Circle()

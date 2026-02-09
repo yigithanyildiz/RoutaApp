@@ -81,14 +81,13 @@ struct FavoriteButton: View {
                 Group {
                     if isLoading {
                         ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle(
-                                tint: isFavorite ? .white : .routaPrimary
-                            ))
+                            .progressViewStyle(.circular)
+                            .tint(isFavorite ? .white : .routaPrimary)
                             .scaleEffect(0.7)
                     } else {
                         Image(systemName: isFavorite ? "heart.fill" : "heart")
                             .font(.system(size: size.iconSize, weight: .medium))
-                            .foregroundColor(isFavorite ? .white : .routaTextSecondary)
+                            .foregroundStyle(isFavorite ? .white : .routaTextSecondary)
                             .scaleEffect(isAnimating ? size.animationScale : 1.0)
                             .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isAnimating)
                     }
@@ -159,22 +158,26 @@ struct ToolbarFavoriteButton: View {
     
     var body: some View {
         Button(action: handleTap) {
-            Group {
-                if isLoading {
-                    ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: .routaPrimary))
-                        .scaleEffect(0.8)
-                } else {
-                    Image(systemName: isFavorite ? "heart.fill" : "heart")
-                        .font(.system(size: 20, weight: .medium))
-                        .foregroundColor(isFavorite ? .routaError : .routaPrimary)
-                }
-            }
+            buttonContent
         }
         .disabled(isLoading)
         .sheet(isPresented: $showLoginPrompt) {
             LoginPromptSheet.favoritePrompt()
                 .environmentObject(authManager)
+        }
+    }
+    
+    @ViewBuilder
+    private var buttonContent: some View {
+        if isLoading {
+            ProgressView()
+                .progressViewStyle(CircularProgressViewStyle())
+                .tint(.routaPrimary)
+                .scaleEffect(0.8)
+        } else {
+            Image(systemName: isFavorite ? "heart.fill" : "heart")
+                .font(.system(size: 20, weight: .medium))
+                .foregroundStyle(isFavorite ? Color.routaError : Color.routaPrimary)
         }
     }
     

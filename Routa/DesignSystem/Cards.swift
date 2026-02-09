@@ -248,7 +248,7 @@ struct FloatingActionCard<Content: View>: View {
                             y: isPressed ? 4 : 8
                         )
                 )
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .scaleEffect(isPressed ? 0.9 : (isHovered ? 1.05 : 1.0))
         }
         .buttonStyle(PlainButtonStyle())

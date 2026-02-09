@@ -5,9 +5,9 @@ import MessageUI
 
 // MARK: - Modern ProfileView with New Design
 struct ProfileView: View {
-    @ObservedObject var viewModel: ProfileViewModel
-    @StateObject private var themeManager = RoutaThemeManager.shared
-    @StateObject private var languageManager = LanguageManager.shared
+    var viewModel: ProfileViewModel
+    @State private var themeManager = RoutaThemeManager.shared
+    @State private var languageManager = LanguageManager.shared
     @EnvironmentObject var authManager: AuthManager
     @EnvironmentObject var dependencyContainer: DependencyContainer
 
@@ -36,7 +36,7 @@ struct ProfileView: View {
                         }) {
                             Image(systemName: "gearshape.fill")
                                 .font(.system(size: 24))
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
                                 .padding(RoutaSpacing.md)
                         }
                         .offset(y: 30)
@@ -135,19 +135,19 @@ struct ProfileView: View {
             VStack(spacing: RoutaSpacing.xs) {
                 Text(authManager.isAuthenticated ? (authManager.user?.displayName ?? "Kullanıcı") : "Misafir Kullanıcı")
                     .routaTitle2()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 if authManager.isAuthenticated {
                     if let bio = authManager.user?.bio, !bio.isEmpty {
                         Text(bio)
                             .routaCaption1()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
                     } else {
                         Text("Henüz biyografi eklenmedi")
                             .routaCaption1()
-                            .foregroundColor(.routaTextSecondary.opacity(0.6))
+                            .foregroundStyle(Color.routaTextSecondary.opacity(0.6))
                             .italic()
                     }
                 }
@@ -224,7 +224,7 @@ struct ProfileView: View {
 
                     Image(systemName: "person.circle.fill")
                         .font(.system(size: 80))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                 }
                 .overlay(
                     Circle()
@@ -248,7 +248,7 @@ struct ProfileView: View {
 
                     Image(systemName: "camera.fill")
                         .font(.system(size: 16))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                 }
                 .routaShadow(.medium, style: .colored(.routaPrimary))
             }
@@ -260,7 +260,7 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: RoutaSpacing.md) {
             Text("İstatistikler")
                 .routaTitle3()
-                .foregroundColor(.routaText)
+                .foregroundStyle(Color.routaText)
 
             LazyVGrid(columns: [
                 GridItem(.flexible()),
@@ -303,13 +303,13 @@ struct ProfileView: View {
             HStack {
                 Text("Başarılar")
                     .routaTitle3()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 Spacer()
 
                 Text("\(viewModel.achievements.count) rozet")
                     .routaCaption1()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
             .padding(.horizontal, RoutaSpacing.lg)
 
@@ -395,17 +395,17 @@ struct StatCard: View {
 
                     Image(systemName: icon)
                         .font(.system(size: 24, weight: .semibold))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                 }
 
                 VStack(spacing: RoutaSpacing.xs) {
                     Text(value)
                         .routaTitle1()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
 
                     Text(title)
                         .routaCaption1()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -434,13 +434,13 @@ struct AchievementBadge: View {
             VStack(spacing: RoutaSpacing.xs) {
                 Text(achievement.title)
                     .routaCaption2()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
                     .fontWeight(.semibold)
                     .lineLimit(1)
 
                 Text(achievement.description)
                     .font(.system(size: 10))
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
             }
@@ -492,16 +492,16 @@ struct SettingsView: View {
 
                             Image(systemName: themeManager.isDarkMode ? "moon.stars.fill" : "sun.max.fill")
                                 .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                         }
 
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Görünüm")
                                 .routaCallout()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
                             Text(themeManager.isDarkMode ? "Koyu Tema" : "Açık Tema")
                                 .routaCaption2()
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
 
                         Spacer()
@@ -524,7 +524,7 @@ struct SettingsView: View {
                 } header: {
                     Text("TEMA")
                         .font(.routaCaption2())
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
 
                 // Language Section
@@ -541,23 +541,23 @@ struct SettingsView: View {
 
                                 Image(systemName: "globe")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             }
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Dil")
                                     .routaCallout()
-                                    .foregroundColor(.routaText)
+                                    .foregroundStyle(Color.routaText)
                                 Text(languageManager.currentLanguageInfo.displayName)
                                     .routaCaption2()
-                                    .foregroundColor(.routaTextSecondary)
+                                    .foregroundStyle(Color.routaTextSecondary)
                             }
 
                             Spacer()
 
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                         .padding(.vertical, 4)
                         .contentShape(Rectangle())
@@ -576,18 +576,18 @@ struct SettingsView: View {
 
                                 Image(systemName: "bell.fill")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             }
 
                             Text("Bildirimler")
                                 .routaCallout()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
 
                             Spacer()
 
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                         .padding(.vertical, 4)
                         .contentShape(Rectangle())
@@ -596,7 +596,7 @@ struct SettingsView: View {
                 } header: {
                     Text("UYGULAMA")
                         .font(.routaCaption2())
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
 
                 // Support Section
@@ -613,18 +613,18 @@ struct SettingsView: View {
 
                                 Image(systemName: "star.fill")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             }
 
                             Text("Uygulamayı Değerlendir")
                                 .routaCallout()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
 
                             Spacer()
 
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                         .padding(.vertical, 4)
                         .contentShape(Rectangle())
@@ -647,18 +647,18 @@ struct SettingsView: View {
 
                                 Image(systemName: "envelope.fill")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             }
 
                             Text("Geri Bildirim")
                                 .routaCallout()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
 
                             Spacer()
 
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                         .padding(.vertical, 4)
                         .contentShape(Rectangle())
@@ -667,7 +667,7 @@ struct SettingsView: View {
                 } header: {
                     Text("DESTEK")
                         .font(.routaCaption2())
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
 
                 // About Section
@@ -681,12 +681,12 @@ struct SettingsView: View {
 
                                 Image(systemName: "info.circle.fill")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             }
 
                             Text("Uygulama Hakkında")
                                 .routaCallout()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
 
                             Spacer()
                         }
@@ -703,12 +703,12 @@ struct SettingsView: View {
 
                                 Image(systemName: "shield.fill")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             }
 
                             Text("Gizlilik Politikası")
                                 .routaCallout()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
 
                             Spacer()
                         }
@@ -725,12 +725,12 @@ struct SettingsView: View {
 
                                 Image(systemName: "doc.text.fill")
                                     .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             }
 
                             Text("Kullanım Koşulları")
                                 .routaCallout()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
 
                             Spacer()
                         }
@@ -740,7 +740,7 @@ struct SettingsView: View {
                 } header: {
                     Text("HAKKINDA")
                         .font(.routaCaption2())
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                 }
 
                 // Account Section (only if authenticated)
@@ -757,12 +757,12 @@ struct SettingsView: View {
 
                                     Image(systemName: "arrow.right.square.fill")
                                         .font(.system(size: 16, weight: .semibold))
-                                        .foregroundColor(.white)
+                                        .foregroundStyle(.white)
                                 }
 
                                 Text("Çıkış Yap")
                                     .routaCallout()
-                                    .foregroundColor(.routaError)
+                                    .foregroundStyle(Color.routaError)
 
                                 Spacer()
                             }
@@ -773,7 +773,7 @@ struct SettingsView: View {
                     } header: {
                         Text("HESAP")
                             .font(.routaCaption2())
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                     }
                 }
 
@@ -782,11 +782,11 @@ struct SettingsView: View {
                     HStack {
                         Text("Versiyon")
                             .routaCallout()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                         Spacer()
                         Text("1.0.0")
                             .routaCallout()
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
                     }
                 }
             }
@@ -800,7 +800,7 @@ struct SettingsView: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 24))
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                     }
                 }
             }
@@ -901,17 +901,17 @@ struct SettingsView: View {
 
                             Image(systemName: "heart.fill")
                                 .font(.system(size: 20, weight: .medium))
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                         }
 
                         VStack(alignment: .leading, spacing: RoutaSpacing.xs) {
                             Text("Favorilerim")
                                 .routaHeadline()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
 
                             Text("Beğendiğiniz destinasyonları görüntüleyin")
                                 .routaCaption1()
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
 
                         Spacer()
@@ -922,7 +922,7 @@ struct SettingsView: View {
                                 Text("\(favoritesCount)")
                                     .font(.routaCaption2())
                                     .fontWeight(.bold)
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 4)
                                     .background(
@@ -933,7 +933,7 @@ struct SettingsView: View {
 
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                     }
                     .padding(RoutaSpacing.md)
@@ -987,7 +987,7 @@ struct SettingsView: View {
                             trailing: {
                                 Image(systemName: "chevron.right")
                                     .font(.routaCaption1())
-                                    .foregroundColor(.routaTextSecondary)
+                                    .foregroundStyle(Color.routaTextSecondary)
                             }
                         )
                     }
@@ -1007,7 +1007,7 @@ struct SettingsView: View {
                             trailing: {
                                 Image(systemName: "chevron.right")
                                     .font(.routaCaption1())
-                                    .foregroundColor(.routaTextSecondary)
+                                    .foregroundStyle(Color.routaTextSecondary)
                             }
                         )
                     }
@@ -1034,7 +1034,7 @@ struct SettingsView: View {
                             trailing: {
                                 Image(systemName: "chevron.right")
                                     .font(.routaCaption1())
-                                    .foregroundColor(.routaTextSecondary)
+                                    .foregroundStyle(Color.routaTextSecondary)
                             }
                         )
                     }
@@ -1051,7 +1051,7 @@ struct SettingsView: View {
                             trailing: {
                                 Image(systemName: "chevron.right")
                                     .font(.routaCaption1())
-                                    .foregroundColor(.routaTextSecondary)
+                                    .foregroundStyle(Color.routaTextSecondary)
                             }
                         )
                     }
@@ -1068,7 +1068,7 @@ struct SettingsView: View {
                             trailing: {
                                 Image(systemName: "chevron.right")
                                     .font(.routaCaption1())
-                                    .foregroundColor(.routaTextSecondary)
+                                    .foregroundStyle(Color.routaTextSecondary)
                             }
                         )
                     }
@@ -1169,7 +1169,7 @@ struct SettingsView: View {
                 }) {
                     Text("Hesabı Sil")
                         .routaCallout()
-                        .foregroundColor(.routaError)
+                        .foregroundStyle(Color.routaError)
                         .underline()
                 }
             } else {
@@ -1199,14 +1199,14 @@ struct SettingsView: View {
 
                 Text("Tüm özellikleri kullanmak için giriş yapın")
                     .routaCaption1()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .multilineTextAlignment(.center)
             }
 
             VStack(spacing: RoutaSpacing.sm) {
                 Text("Routa v1.0.0")
                     .routaCaption2()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
 
                 Button(action: {
                     showingAbout = true
@@ -1214,7 +1214,7 @@ struct SettingsView: View {
                 }) {
                     Text("Uygulama Hakkında")
                         .routaCaption2()
-                        .foregroundColor(.routaPrimary)
+                        .foregroundStyle(Color.routaPrimary)
                         .underline()
                 }
             }
@@ -1304,7 +1304,7 @@ struct EditProfileView: View {
                             ProgressView()
                             Text("Yükleniyor...")
                                 .font(.caption)
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                     }
                 }
@@ -1455,7 +1455,7 @@ struct UserInfoRow: View {
         HStack(spacing: RoutaSpacing.md) {
             Image(systemName: icon)
                 .font(.system(size: 20))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .frame(width: 32, height: 32)
                 .background(
                     Circle()
@@ -1465,11 +1465,11 @@ struct UserInfoRow: View {
             VStack(alignment: .leading, spacing: RoutaSpacing.xs) {
                 Text(title)
                     .routaCaption1()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
 
                 Text(value)
                     .routaCallout()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
             }
 
             Spacer()
@@ -1502,7 +1502,7 @@ struct ModernSettingsRow<Trailing: View>: View {
         HStack(spacing: RoutaSpacing.md) {
             Image(systemName: icon)
                 .font(.system(size: 18))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .frame(width: 36, height: 36)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
@@ -1513,11 +1513,11 @@ struct ModernSettingsRow<Trailing: View>: View {
             VStack(alignment: .leading, spacing: RoutaSpacing.xs) {
                 Text(title)
                     .routaCallout()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 Text(subtitle)
                     .routaCaption2()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .lineLimit(1)
             }
 
@@ -1574,7 +1574,7 @@ struct HelpView: View {
                     VStack(spacing: 16) {
                         Image(systemName: "questionmark.circle.fill")
                             .font(.system(size: 60))
-                            .foregroundColor(.routaAccent)
+                            .foregroundStyle(Color.routaAccent)
 
                         Text("Yardım & Destek")
                             .font(.largeTitle)
@@ -1582,7 +1582,7 @@ struct HelpView: View {
 
                         Text("Routa uygulamasını kullanırken ihtiyacınız olan her şey")
                             .font(.subheadline)
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
@@ -1647,14 +1647,18 @@ struct MailComposerView: UIViewControllerRepresentable {
 
 // MARK: - ProfileViewModel
 
-class ProfileViewModel: ObservableObject {
-    @Published var favoriteDestinations: [Destination] = []
-    @Published var visitedDestinationsCount: Int = 0
-    @Published var visitedCountriesCount: Int = 0
-    @Published var reviewsCount: Int = 0
-    @Published var badgesCount: Int = 0
-    @Published var savedRoutesCount: Int = 0
-    @Published var achievements: [Achievement] = []
+import Observation
+
+@MainActor
+@Observable
+final class ProfileViewModel {
+    var favoriteDestinations: [Destination] = []
+    var visitedDestinationsCount: Int = 0
+    var visitedCountriesCount: Int = 0
+    var reviewsCount: Int = 0
+    var badgesCount: Int = 0
+    var savedRoutesCount: Int = 0
+    var achievements: [Achievement] = []
 
     private let destinationRepository: DestinationRepository
     private let routeRepository: RouteRepository
@@ -1665,7 +1669,6 @@ class ProfileViewModel: ObservableObject {
         loadMockAchievements()
     }
 
-    @MainActor
     func loadData() async {
         do {
             let savedRoutes = try await routeRepository.fetchSavedRoutes()

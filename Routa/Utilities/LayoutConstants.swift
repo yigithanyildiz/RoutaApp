@@ -123,7 +123,7 @@ extension View {
     func standardCard() -> some View {
         self
             .background(Color(.systemBackground))
-            .cornerRadius(LayoutConstants.cardCornerRadius)
+            .clipShape(.rect(cornerRadius: LayoutConstants.cardCornerRadius))
             .shadow(
                 color: .black.opacity(LayoutConstants.shadowOpacity),
                 radius: LayoutConstants.shadowRadiusMedium,
@@ -136,7 +136,7 @@ extension View {
     func standardButton() -> some View {
         self
             .frame(height: LayoutConstants.buttonHeight)
-            .cornerRadius(LayoutConstants.buttonCornerRadius)
+            .clipShape(.rect(cornerRadius: LayoutConstants.buttonCornerRadius))
     }
 
     /// Apply safe area bottom padding for tab bar

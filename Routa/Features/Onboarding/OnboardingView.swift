@@ -74,7 +74,7 @@ struct OnboardingView: View {
         Text("Routa")
             .font(.largeTitle)
             .fontWeight(.bold)
-            .foregroundColor(.white)
+            .foregroundStyle(.white)
     }
 
     // MARK: - Page Indicators
@@ -102,7 +102,7 @@ struct OnboardingView: View {
             Text(currentPage == pages.count - 1 ? "Get Started" : "Continue")
                 .font(.headline)
                 .fontWeight(.semibold)
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .frame(height: 56)
                 .background(
@@ -112,7 +112,7 @@ struct OnboardingView: View {
                         endPoint: .trailing
                     )
                 )
-                .cornerRadius(16)
+                .clipShape(.rect(cornerRadius: 16))
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -221,8 +221,7 @@ struct ModernOnboardingPageView: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fill)
                                 .frame(width: geometry.size.width - 80, height: geometry.size.height * 0.35 - 16)
-                                .clipped()
-                                .cornerRadius(16)
+                                .clipShape(.rect(cornerRadius: 16))
                         } placeholder: {
                             ProgressView()
                                 .progressViewStyle(CircularProgressViewStyle(tint: .white))
@@ -240,12 +239,12 @@ struct ModernOnboardingPageView: View {
             Text(page.title)
                 .font(.title2)
                 .fontWeight(.bold)
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
 
             Text(page.description)
                 .font(.body)
-                .foregroundColor(Color.gray)
+                .foregroundStyle(Color.gray)
                 .multilineTextAlignment(.center)
                 .lineSpacing(4)
         }
@@ -303,7 +302,7 @@ struct PermissionButton: View {
             HStack(spacing: 16) {
                 Image(systemName: icon)
                     .font(.system(size: 20, weight: .medium))
-                    .foregroundColor(.routaPrimary)
+                    .foregroundStyle(Color.routaPrimary)
                     .frame(width: 40, height: 40)
                     .background(
                         Circle()
@@ -313,19 +312,19 @@ struct PermissionButton: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(.callout)
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .fontWeight(.semibold)
 
                     Text(description)
                         .font(.caption)
-                        .foregroundColor(.gray)
+                        .foregroundStyle(Color.gray)
                 }
 
                 Spacer()
 
                 Image(systemName: "arrow.right")
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(.gray)
+                    .foregroundStyle(Color.gray)
             }
             .padding(16)
             .background(

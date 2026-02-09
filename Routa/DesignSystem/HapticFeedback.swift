@@ -325,7 +325,7 @@ struct RoutaHapticPattern {
     ])
     
     func play() {
-        for (index, step) in steps.enumerated() {
+        for step in steps {
             DispatchQueue.main.asyncAfter(deadline: .now() + step.1) {
                 step.0.trigger()
             }

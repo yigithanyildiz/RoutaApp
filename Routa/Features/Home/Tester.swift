@@ -442,8 +442,7 @@ struct ModernPlaceCard: View {
         VStack(alignment: .leading, spacing: 8) {
             CustomAsyncImage(url: imageURL, aspectRatio: 4/3)
                 .frame(width: 160, height: 120)
-                .cornerRadius(12)
-                .clipped()
+                .clipShape(.rect(cornerRadius: 12))
                 .overlay(
                     HStack {
                         Spacer()

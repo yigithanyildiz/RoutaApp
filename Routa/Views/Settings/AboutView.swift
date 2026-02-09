@@ -25,23 +25,23 @@ struct AboutView: View {
 
                         Image(systemName: "map.circle.fill")
                             .font(.system(size: 60))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .padding(.top, RoutaSpacing.md)
 
                     VStack(spacing: RoutaSpacing.xs) {
                         Text("Routa")
                             .font(.system(size: 32, weight: .bold))
-                            .foregroundColor(.routaText)
+                            .foregroundStyle(Color.routaText)
 
                         Text("Sürüm \(appVersion)")
                             .routaCallout()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                     }
 
                     Text("Dünyayı keşfetmenin en akıllı yolu")
                         .routaBody()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.bottom, RoutaSpacing.sm)
                 }
@@ -59,7 +59,7 @@ struct AboutView: View {
             } header: {
                 Text("ÖZELLİKLER")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Company Info Section
@@ -71,7 +71,7 @@ struct AboutView: View {
             } header: {
                 Text("İLETİŞİM")
                     .font(.routaCaption2())
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             // Footer Section
@@ -79,11 +79,11 @@ struct AboutView: View {
                 VStack(spacing: RoutaSpacing.md) {
                     Text("Made with ❤️ in Istanbul")
                         .routaHeadline()
-                        .foregroundColor(.routaPrimary)
+                        .foregroundStyle(Color.routaPrimary)
 
                     Text("Seyahat tutkunları tarafından, seyahat tutkunları için geliştirildi.")
                         .routaCallout()
-                        .foregroundColor(.routaTextSecondary)
+                        .foregroundStyle(Color.routaTextSecondary)
                         .multilineTextAlignment(.center)
 
                     Divider()
@@ -92,11 +92,11 @@ struct AboutView: View {
                     VStack(spacing: RoutaSpacing.xs) {
                         Text("© 2024 Routa Teknoloji A.Ş.")
                             .routaCaption1()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
 
                         Text("Tüm hakları saklıdır.")
                             .routaCaption2()
-                            .foregroundColor(.routaTextSecondary)
+                            .foregroundStyle(Color.routaTextSecondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -119,17 +119,17 @@ struct AboutView: View {
 
                 Image(systemName: icon)
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .routaCallout()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
 
                 Text(description)
                     .routaCaption2()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
 
             Spacer()
@@ -146,17 +146,17 @@ struct AboutView: View {
 
                 Image(systemName: icon)
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .routaCaption1()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
 
                 Text(value)
                     .routaCallout()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
             }
 
             Spacer()

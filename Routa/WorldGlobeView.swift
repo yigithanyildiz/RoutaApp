@@ -391,9 +391,7 @@ struct GlobeSceneView: UIViewRepresentable {
     private func performSpinAnimation(node: SCNNode?, completion: @escaping () -> Void) {
         guard let node = node else { return }
 
-        // Remove idle rotation temporarily
-        node.removeAction(forKey: "idleRotation")
-
+  
         // Fast spin animation (720 degrees in 1.5 seconds)
         let spin = SCNAction.rotateBy(x: 0, y: CGFloat.pi * 4, z: 0, duration: 1.5)
         spin.timingMode = .easeInEaseOut

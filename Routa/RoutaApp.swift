@@ -116,7 +116,7 @@ struct LaunchScreenView: View {
                     
                     Image(systemName: "map.circle.fill")
                         .font(.system(size: 60, weight: .light))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                 }
                 .scaleEffect(logoScale)
                 .opacity(logoOpacity)
@@ -124,7 +124,7 @@ struct LaunchScreenView: View {
                 // App Name
                 Text("Routa")
                     .font(.system(size: 32, weight: .bold, design: .rounded))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .opacity(logoOpacity)
             }
         }

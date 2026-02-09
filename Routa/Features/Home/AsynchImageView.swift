@@ -81,7 +81,7 @@ struct CustomAsyncImage: View {
                 .fill(Color.gray.opacity(0.1))
             Image(systemName: "photo")
                 .font(.system(size: 30))
-                .foregroundColor(.routaTextSecondary)
+                .foregroundStyle(Color.routaTextSecondary)
         }
         .aspectRatio(aspectRatio, contentMode: .fit)
     }
@@ -95,6 +95,7 @@ struct CachedAsyncImage: View {
     @State private var image: UIImage?
     @State private var isLoading = false
     @State private var hasError = false
+    @State private var loadTask: Task<Void, Never>?
     
     var body: some View {
         Group {
@@ -115,6 +116,10 @@ struct CachedAsyncImage: View {
             }
         }
         .aspectRatio(aspectRatio, contentMode: .fit)
+        .id(url.absoluteString) // Prevent unnecessary reloads
+        .onDisappear {
+            loadTask?.cancel()
+        }
     }
     
     private var loadingView: some View {
@@ -133,10 +138,10 @@ struct CachedAsyncImage: View {
             VStack(spacing: 4) {
                 Image(systemName: "photo")
                     .font(.system(size: 20))
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                 Text("Yüklenemedi")
                     .font(.caption2)
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
         }
     }
@@ -146,30 +151,40 @@ struct CachedAsyncImage: View {
         
         // Check cache first
         if let cachedImage = ImageCache.shared.getImage(forKey: cacheKey) {
-            DispatchQueue.main.async {
-                self.image = cachedImage
-            }
+            self.image = cachedImage
             return
         }
+        
+        // Prevent duplicate loading
+        guard !isLoading else { return }
         
         isLoading = true
         hasError = false
         
-        // Load from network on background queue
-        Task.detached(priority: .userInitiated) {
+        // Store task reference for cancellation
+        loadTask = Task(priority: .userInitiated) { [url, quality] in
             do {
+                // Check for cancellation before network request
+                try Task.checkCancellation()
+                
                 let (data, _) = try await URLSession.shared.data(from: url)
+                
+                // Check for cancellation after network request
+                try Task.checkCancellation()
                 
                 guard let uiImage = UIImage(data: data) else {
                     await MainActor.run {
-                        hasError = true
-                        isLoading = false
+                        self.hasError = true
+                        self.isLoading = false
                     }
                     return
                 }
                 
                 // Resize and compress image based on quality
-                let processedImage = processImage(uiImage)
+                let processedImage = Self.processImage(uiImage, quality: quality)
+                
+                // Check for cancellation before UI update
+                try Task.checkCancellation()
                 
                 // Cache the processed image
                 ImageCache.shared.setImage(processedImage, forKey: cacheKey)
@@ -178,6 +193,8 @@ struct CachedAsyncImage: View {
                     self.image = processedImage
                     self.isLoading = false
                 }
+            } catch is CancellationError {
+                // Task was cancelled, do nothing
             } catch {
                 await MainActor.run {
                     self.hasError = true
@@ -187,7 +204,7 @@ struct CachedAsyncImage: View {
         }
     }
     
-    private func processImage(_ image: UIImage) -> UIImage {
+    private nonisolated static func processImage(_ image: UIImage, quality: CustomAsyncImage.ImageQuality) -> UIImage {
         // Process image on background queue to avoid blocking main thread
         return autoreleasepool {
             let maxSize = quality.maxSize

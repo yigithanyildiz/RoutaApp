@@ -19,7 +19,7 @@ struct FavoritesView: View {
                 HStack {
                     Text("Favorilerim")
                         .routaTitle2()
-                        .foregroundColor(.routaText)
+                        .foregroundStyle(Color.routaText)
                     Spacer()
                 }
                 .padding(.horizontal, RoutaSpacing.lg)
@@ -53,8 +53,9 @@ struct FavoritesView: View {
     
     private var loadingView: some View {
         VStack(spacing: RoutaSpacing.md) {
-            ForEach(0..<3) { _ in
+            ForEach(0..<3, id: \.self) { index in
                 ShimmerListCard()
+                    .id("favorites-shimmer-\(index)")
             }
         }
     }
@@ -73,19 +74,19 @@ struct FavoritesView: View {
                 
                 Image(systemName: "heart.slash")
                     .font(.system(size: 60))
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
             }
             
             // Text Content
             VStack(spacing: RoutaSpacing.md) {
                 Text("Henüz Favori Eklemediniz")
                     .routaTitle2()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
                     .multilineTextAlignment(.center)
-                
+
                 Text("Beğendiğiniz destinasyonları favorilere ekleyerek kolayca ulaşabilirsiniz.")
                     .routaBody()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, RoutaSpacing.lg)
             }

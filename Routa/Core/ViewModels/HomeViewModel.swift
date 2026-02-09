@@ -1,15 +1,17 @@
 import Foundation
 import SwiftUI
+import Observation
 
 @MainActor
-class HomeViewModel: ObservableObject {
-    // MARK: - Published Properties
-    @Published var popularDestinations: [Destination] = []
-    @Published var allDestinations: [Destination] = []
-    @Published var isLoadingPopular = false
-    @Published var isLoadingAll = false
-    @Published var popularError: Error?
-    @Published var allError: Error?
+@Observable
+final class HomeViewModel {
+    // MARK: - Observable Properties
+    var popularDestinations: [Destination] = []
+    var allDestinations: [Destination] = []
+    var isLoadingPopular = false
+    var isLoadingAll = false
+    var popularError: Error?
+    var allError: Error?
     
     // MARK: - Dependencies
     private let destinationRepository: DestinationRepository
@@ -23,68 +25,53 @@ class HomeViewModel: ObservableObject {
         self.destinationRepository = destinationRepository
     }
     
-    deinit {
-        fetchPopularTask?.cancel()
-        fetchAllTask?.cancel()
-    }
-    
     // MARK: - Methods
     func fetchPopularDestinations() async {
         // Cancel previous task if exists
         fetchPopularTask?.cancel()
-
+        
+        guard !isLoadingPopular else { return }
+        
         isLoadingPopular = true
         popularError = nil
-
-        fetchPopularTask = Task { [weak self] in
-            do {
-                let destinations = try await self?.destinationRepository.fetchPopularDestinations()
-
-                await MainActor.run { [weak self] in
-                    if !Task.isCancelled, let self = self, let destinations = destinations {
-                        self.popularDestinations = destinations
-                    }
-                    self?.isLoadingPopular = false
-                }
-            } catch {
-                await MainActor.run { [weak self] in
-                    // Ignore cancellation errors
-                    if !Task.isCancelled && !(error is CancellationError) {
-                        self?.popularError = error
-                    }
-                    self?.isLoadingPopular = false
-                }
+        
+        do {
+            let destinations = try await destinationRepository.fetchPopularDestinations()
+            
+            if !Task.isCancelled {
+                self.popularDestinations = destinations
+            }
+        } catch {
+            if !Task.isCancelled && !(error is CancellationError) {
+                self.popularError = error
             }
         }
+        
+        isLoadingPopular = false
     }
     
     func fetchAllDestinations() async {
         // Cancel previous task if exists
         fetchAllTask?.cancel()
-
+        
+        guard !isLoadingAll else { return }
+        
         isLoadingAll = true
         allError = nil
-
-        fetchAllTask = Task { [weak self] in
-            do {
-                let destinations = try await self?.destinationRepository.fetchAllDestinations()
-
-                await MainActor.run { [weak self] in
-                    if !Task.isCancelled, let self = self, let destinations = destinations {
-                        self.allDestinations = destinations
-                    }
-                    self?.isLoadingAll = false
-                }
-            } catch {
-                await MainActor.run { [weak self] in
-                    // Ignore cancellation errors
-                    if !Task.isCancelled && !(error is CancellationError) {
-                        self?.allError = error
-                    }
-                    self?.isLoadingAll = false
-                }
+        
+        do {
+            let destinations = try await destinationRepository.fetchAllDestinations()
+            
+            if !Task.isCancelled {
+                self.allDestinations = destinations
+            }
+        } catch {
+            if !Task.isCancelled && !(error is CancellationError) {
+                self.allError = error
             }
         }
+        
+        isLoadingAll = false
     }
     
     func refreshData() async {
@@ -92,14 +79,10 @@ class HomeViewModel: ObservableObject {
         fetchPopularTask?.cancel()
         fetchAllTask?.cancel()
         
-        // Create new tasks
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { [weak self] in
-                await self?.fetchPopularDestinations()
-            }
-            group.addTask { [weak self] in
-                await self?.fetchAllDestinations()
-            }
-        }
+        // Fetch both in parallel
+        async let popular: () = fetchPopularDestinations()
+        async let all: () = fetchAllDestinations()
+        
+        _ = await (popular, all)
     }
 }

@@ -30,12 +30,12 @@ struct DestinationDetailView: View {
                         Text(destination.name)
                             .font(.title)
                             .fontWeight(.bold)
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                         
                         HStack {
                             Label(destination.country, systemImage: "mappin.circle.fill")
                                 .font(.subheadline)
-                                .foregroundColor(.white.opacity(0.9))
+                                .foregroundStyle(.white.opacity(0.9))
                         }
                     }
                     .padding()
@@ -112,45 +112,46 @@ struct DestinationDetailView: View {
             }
             .padding(.bottom, 120)
         }
-        .overlay(alignment: .bottom) {
-            // Sticky Create Route Button
-            VStack(spacing: 12) {
-                HStack(spacing: 12) {
-                    ForEach(TravelPlan.BudgetType.allCases, id: \.self) { type in
-                        BudgetTypeButton(
-                            type: type,
-                            isSelected: selectedBudgetType == type,
-                            action: { selectedBudgetType = type }
-                        )
-                    }
-                }
-                
-                Button(action: {
-                    showRouteGenerator = true
-                }) {
-                    HStack {
-                        Image(systemName: "map.fill")
-                        Text("Rota Oluştur")
-                            .fontWeight(.semibold)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(
-                        LinearGradient(
-                            colors: [Color.blue, Color.blue.opacity(0.8)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .foregroundColor(.white)
-                    .cornerRadius(12)
-                    .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
-                }
-            }
-            .padding()
-            .background(Color(.systemBackground).opacity(0.95))
-            .background(.ultraThinMaterial)
-        }
+        // MARK: - Route Generator UI (Temporarily Disabled)
+        // .overlay(alignment: .bottom) {
+        //     // Sticky Create Route Button
+        //     VStack(spacing: 12) {
+        //         HStack(spacing: 12) {
+        //             ForEach(TravelPlan.BudgetType.allCases, id: \.self) { type in
+        //                 BudgetTypeButton(
+        //                     type: type,
+        //                     isSelected: selectedBudgetType == type,
+        //                     action: { selectedBudgetType = type }
+        //                 )
+        //             }
+        //         }
+        //
+        //         Button(action: {
+        //             showRouteGenerator = true
+        //         }) {
+        //             HStack {
+        //                 Image(systemName: "map.fill")
+        //                 Text("Rota Oluştur")
+        //                     .fontWeight(.semibold)
+        //             }
+        //             .frame(maxWidth: .infinity)
+        //             .padding()
+        //             .background(
+        //                 LinearGradient(
+        //                     colors: [Color.blue, Color.blue.opacity(0.8)],
+        //                     startPoint: .topLeading,
+        //                     endPoint: .bottomTrailing
+        //                 )
+        //             )
+        //             .foregroundStyle(.white)
+        //             .cornerRadius(12)
+        //             .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
+        //         }
+        //     }
+        //     .padding()
+        //     .background(Color(.systemBackground).opacity(0.95))
+        //     .background(.ultraThinMaterial)
+        // }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -159,12 +160,13 @@ struct DestinationDetailView: View {
                 }
             }
         }
-        .sheet(isPresented: $showRouteGenerator) {
-            RouteGeneratorView(
-                destination: destination,
-                routeRepository: dependencyContainer.routeRepository
-            )
-        }
+        // MARK: - Route Generator Feature (Temporarily Disabled)
+        // .sheet(isPresented: $showRouteGenerator) {
+        //     RouteGeneratorView(
+        //         destination: destination,
+        //         routeRepository: dependencyContainer.routeRepository
+        //     )
+        // }
     }
 }
 
@@ -179,7 +181,7 @@ struct ClimateCard: View {
         VStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.title2)
-                .foregroundColor(color)
+                .foregroundStyle(color)
             
             Text("\(temperature)°C")
                 .font(.title3)
@@ -187,12 +189,12 @@ struct ClimateCard: View {
             
             Text(title)
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding()
         .background(color.opacity(0.1))
-        .cornerRadius(12)
+        .clipShape(.rect(cornerRadius: 12))
     }
 }
 
@@ -217,8 +219,8 @@ struct BudgetTypeButton: View {
             .background(
                 isSelected ? Color.blue.opacity(0.1) : Color(.systemGray6)
             )
-            .foregroundColor(isSelected ? .blue : .primary)
-            .cornerRadius(8)
+            .foregroundStyle(isSelected ? .blue : .primary)
+            .clipShape(.rect(cornerRadius: 8))
             .overlay(
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(isSelected ? Color.blue : Color.clear, lineWidth: 2)
@@ -239,12 +241,12 @@ struct QuickInfoCard: View {
         VStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.title2)
-                .foregroundColor(color)
+                .foregroundStyle(color)
             
             Text(title)
                 .font(.caption)
                 .fontWeight(.medium)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.secondary)
             
             Text(subtitle)
                 .font(.caption)
@@ -255,7 +257,7 @@ struct QuickInfoCard: View {
         .padding(.vertical, 16)
         .padding(.horizontal, 8)
         .background(Color(.systemGray6))
-        .cornerRadius(12)
+        .clipShape(.rect(cornerRadius: 12))
     }
 }
 
@@ -273,13 +275,13 @@ struct OverviewSection: View {
                 
                 Text(destination.description)
                     .font(.body)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.secondary)
                     .lineLimit(nil)
             }
             .padding()
             .background(Color(.systemGray6))
-            .cornerRadius(12)
-            
+            .clipShape(.rect(cornerRadius: 12))
+
             // Climate Info
             VStack(alignment: .leading, spacing: 16) {
                 Text("İklim Bilgisi")
@@ -318,8 +320,8 @@ struct OverviewSection: View {
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 8)
                                 .background(Color.blue.opacity(0.1))
-                                .foregroundColor(.blue)
-                                .cornerRadius(20)
+                                .foregroundStyle(Color.blue)
+                                .clipShape(.rect(cornerRadius: 20))
                         }
                     }
                     .padding(.horizontal, 2)
@@ -428,14 +430,14 @@ struct DetailPlaceCard: View {
                     
                     Text(type)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
                 }
                 
                 Spacer()
                 
                 HStack(spacing: 4) {
                     Image(systemName: "star.fill")
-                        .foregroundColor(.yellow)
+                        .foregroundStyle(Color.yellow)
                         .font(.caption)
                     Text(String(format: "%.1f", rating))
                         .font(.caption)
@@ -445,12 +447,12 @@ struct DetailPlaceCard: View {
             
             Text(description)
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.secondary)
                 .lineLimit(2)
         }
         .padding()
         .background(Color(.systemGray6))
-        .cornerRadius(10)
+        .clipShape(.rect(cornerRadius: 10))
     }
 }
 
@@ -469,7 +471,7 @@ struct DetailAccommodationCard: View {
                 
                 Text(type)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.secondary)
             }
             
             Spacer()
@@ -477,7 +479,7 @@ struct DetailAccommodationCard: View {
             VStack(alignment: .trailing, spacing: 4) {
                 HStack(spacing: 4) {
                     Image(systemName: "star.fill")
-                        .foregroundColor(.yellow)
+                        .foregroundStyle(Color.yellow)
                         .font(.caption)
                     Text(String(format: "%.1f", rating))
                         .font(.caption)
@@ -487,12 +489,12 @@ struct DetailAccommodationCard: View {
                 Text(priceRange)
                     .font(.caption)
                     .fontWeight(.semibold)
-                    .foregroundColor(.green)
+                    .foregroundStyle(Color.green)
             }
         }
         .padding()
         .background(Color(.systemGray6))
-        .cornerRadius(10)
+        .clipShape(.rect(cornerRadius: 10))
     }
 }
 
@@ -505,7 +507,7 @@ struct TipCard: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .foregroundColor(color)
+                .foregroundStyle(color)
                 .font(.title3)
             
             VStack(alignment: .leading, spacing: 4) {
@@ -515,7 +517,7 @@ struct TipCard: View {
                 
                 Text(content)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.secondary)
                     .lineLimit(nil)
             }
             
@@ -523,7 +525,7 @@ struct TipCard: View {
         }
         .padding()
         .background(color.opacity(0.1))
-        .cornerRadius(10)
+        .clipShape(.rect(cornerRadius: 10))
     }
 }
 

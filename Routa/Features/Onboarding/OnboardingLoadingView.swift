@@ -33,7 +33,7 @@ struct OnboardingLoadingView: View {
                             .overlay(
                                 Image(systemName: "location.fill")
                                     .font(.system(size: 40, weight: .medium))
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                             )
                             .scaleEffect(logoScale)
                             .opacity(logoOpacity)
@@ -42,7 +42,7 @@ struct OnboardingLoadingView: View {
                         Text("Routa")
                             .font(.largeTitle)
                             .fontWeight(.bold)
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .opacity(logoOpacity)
                     }
 
@@ -53,7 +53,7 @@ struct OnboardingLoadingView: View {
                         // Loading Text
                         Text("Preparing your adventure...")
                             .font(.body)
-                            .foregroundColor(.gray)
+                            .foregroundStyle(Color.gray)
                             .opacity(logoOpacity)
 
                         // Progress Bar
@@ -62,13 +62,13 @@ struct OnboardingLoadingView: View {
                                 .progressViewStyle(LinearProgressViewStyle(tint: .routaPrimary))
                                 .frame(height: 4)
                                 .background(Color.white.opacity(0.1))
-                                .cornerRadius(2)
+                                .clipShape(.rect(cornerRadius: 2))
                                 .opacity(logoOpacity)
 
                             // Progress Percentage
                             Text("\(Int(cacheManager.preloadingProgress * 100))%")
                                 .font(.caption)
-                                .foregroundColor(.gray)
+                                .foregroundStyle(Color.gray)
                                 .opacity(logoOpacity)
                         }
                     }
@@ -104,7 +104,8 @@ struct OnboardingLoadingView: View {
 
     private func completeLoading() {
         // Small delay for smooth transition
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(500))
             withAnimation(.easeInOut(duration: 0.3)) {
                 onComplete()
             }

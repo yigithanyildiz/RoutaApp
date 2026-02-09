@@ -60,7 +60,7 @@ struct DesignSystemShowcase: View {
             RoundedRectangle(cornerRadius: 20)
                 .fill(RoutaGradients.heroGradient)
         )
-        .foregroundColor(.white)
+        .foregroundStyle(.white)
         .routaShadow(.high, style: .colored(.routaPrimary))
     }
     
@@ -155,10 +155,10 @@ struct DesignSystemShowcase: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Gradient Card")
                             .routaHeadline()
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                         Text("This card features a beautiful gradient background.")
                             .routaBody()
-                            .foregroundColor(.white.opacity(0.9))
+                            .foregroundStyle(.white.opacity(0.9))
                     }
                 }
             }

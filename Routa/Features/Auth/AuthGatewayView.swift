@@ -73,9 +73,9 @@ struct AuthGatewayView: View {
                                     )
                                     .shadow(color: .black.opacity(0.3), radius: 6, y: 3)
 
-                                Text("Your smart travel companion")
+                                Text(LocalizationKeys.Auth.tagline.localized)
                                     .font(.system(size: 15, weight: .medium))
-                                    .foregroundColor(.white.opacity(0.85))
+                                    .foregroundStyle(.white.opacity(0.85))
                             }
                         }
                         .scaleEffect(animateEntrance ? 1.0 : 0.95)
@@ -85,13 +85,13 @@ struct AuthGatewayView: View {
                     // Tab Selector with modern design
                     HStack(spacing: 0) {
                         TabButton(
-                            title: "Login",
+                            title: LocalizationKeys.Auth.Tab.login.localized,
                             isSelected: authMode == .login,
                             action: { authMode = .login }
                         )
-                        
+
                         TabButton(
-                            title: "Sign Up",
+                            title: LocalizationKeys.Auth.Tab.signup.localized,
                             isSelected: authMode == .signup,
                             action: { authMode = .signup }
                         )
@@ -108,7 +108,7 @@ struct AuthGatewayView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 CustomTextField(
                                     icon: "person.fill",
-                                    placeholder: "Ad Soyad",
+                                    placeholder: LocalizationKeys.Auth.Field.fullName.localized,
                                     text: $fullName
                                 )
                                 .focused($focusedField, equals: .fullName)
@@ -120,7 +120,7 @@ struct AuthGatewayView: View {
                                 if let error = fieldErrors["fullName"] {
                                     Text(error)
                                         .font(.caption2)
-                                        .foregroundColor(.red)
+                                        .foregroundStyle(.red)
                                         .padding(.leading, 16)
                                 }
                             }
@@ -130,7 +130,7 @@ struct AuthGatewayView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             CustomTextField(
                                 icon: "envelope.fill",
-                                placeholder: "E-posta",
+                                placeholder: LocalizationKeys.Auth.Field.email.localized,
                                 text: $email,
                                 keyboardType: .emailAddress
                             )
@@ -143,7 +143,7 @@ struct AuthGatewayView: View {
                             if let error = fieldErrors["email"] {
                                 Text(error)
                                     .font(.caption2)
-                                    .foregroundColor(.red)
+                                    .foregroundStyle(.red)
                                     .padding(.leading, 16)
                             }
                         }
@@ -152,7 +152,7 @@ struct AuthGatewayView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             CustomSecureField(
                                 icon: "lock.fill",
-                                placeholder: authMode == .login ? "Şifre" : "En az 6 karakter",
+                                placeholder: authMode == .login ? LocalizationKeys.Auth.Field.password.localized : LocalizationKeys.Auth.passwordHint.localized,
                                 text: $password
                             )
                             .focused($focusedField, equals: .password)
@@ -164,7 +164,7 @@ struct AuthGatewayView: View {
                             if let error = fieldErrors["password"] {
                                 Text(error)
                                     .font(.caption2)
-                                    .foregroundColor(.red)
+                                    .foregroundStyle(.red)
                                     .padding(.leading, 16)
                             }
                         }
@@ -177,7 +177,7 @@ struct AuthGatewayView: View {
                                     RoutaHapticsManager.shared.buttonTap()
                                 }) {
                                     Image(systemName: acceptTerms ? "checkmark.circle.fill" : "circle")
-                                        .foregroundColor(acceptTerms ? Color(red: 0.13, green: 0.59, blue: 0.95) : .white.opacity(0.6))
+                                        .foregroundStyle(acceptTerms ? Color(red: 0.13, green: 0.59, blue: 0.95) : .white.opacity(0.6))
                                         .font(.system(size: 18))
                                 }
 
@@ -187,23 +187,23 @@ struct AuthGatewayView: View {
                                             showingTermsOfService = true
                                             RoutaHapticsManager.shared.buttonTap()
                                         }) {
-                                            Text("Kullanım Koşulları")
+                                            Text(LocalizationKeys.Auth.terms.localized)
                                                 .font(.caption)
-                                                .foregroundColor(Color(red: 0.13, green: 0.59, blue: 0.95))
+                                                .foregroundStyle(Color(red: 0.13, green: 0.59, blue: 0.95))
                                                 .underline()
                                         }
 
                                         Text("ve")
                                             .font(.caption)
-                                            .foregroundColor(.white.opacity(0.7))
+                                            .foregroundStyle(.white.opacity(0.7))
 
                                         Button(action: {
                                             showingPrivacyPolicy = true
                                             RoutaHapticsManager.shared.buttonTap()
                                         }) {
-                                            Text("Gizlilik Politikası")
+                                            Text(LocalizationKeys.Auth.privacy.localized)
                                                 .font(.caption)
-                                                .foregroundColor(Color(red: 0.13, green: 0.59, blue: 0.95))
+                                                .foregroundStyle(Color(red: 0.13, green: 0.59, blue: 0.95))
                                                 .underline()
                                         }
                                     }
@@ -214,7 +214,7 @@ struct AuthGatewayView: View {
                                     }) {
                                         Text("'nı kabul ediyorum")
                                             .font(.caption)
-                                            .foregroundColor(.white.opacity(0.7))
+                                            .foregroundStyle(.white.opacity(0.7))
                                     }
                                 }
 
@@ -232,11 +232,11 @@ struct AuthGatewayView: View {
                                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                         .scaleEffect(0.8)
                                 } else {
-                                    Text(authMode == .login ? "Giriş Yap" : "Hesap Oluştur")
+                                    Text(authMode == .login ? LocalizationKeys.Auth.signIn.localized : LocalizationKeys.Auth.createAccount.localized)
                                         .font(.system(size: 18, weight: .semibold))
                                 }
                             }
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .frame(height: 56)
                             .background(
@@ -249,7 +249,7 @@ struct AuthGatewayView: View {
                                     endPoint: .bottom
                                 )
                             )
-                            .cornerRadius(16)
+                            .clipShape(.rect(cornerRadius: 16))
                             .shadow(color: Color(red: 0.13, green: 0.59, blue: 0.95).opacity(0.4), radius: 12, y: 6)
                         }
                         .disabled(isLoading || !isFormValid)
@@ -261,9 +261,9 @@ struct AuthGatewayView: View {
                     .opacity(animateEntrance ? 1.0 : 0.0)
                     
                     // Divider
-                    Text("Or continue with")
+                    Text(LocalizationKeys.Auth.Social.continueWith.localized)
                         .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(.white.opacity(0.5))
+                        .foregroundStyle(.white.opacity(0.5))
                         .padding(.vertical, 12)
                         .scaleEffect(animateEntrance ? 1.0 : 0.95)
                         .opacity(animateEntrance ? 0.8 : 0.0)
@@ -301,10 +301,10 @@ struct AuthGatewayView: View {
                                 Image(systemName: "person.slash")
                                     .font(.system(size: 15, weight: .medium))
                             }
-                            Text("Misafir Olarak Devam Et")
+                            Text(LocalizationKeys.Auth.continueAsGuest.localized)
                                 .font(.system(size: 15, weight: .medium))
                         }
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(0.6))
                         .padding(.vertical, 16)
                     }
                     .disabled(isGuestLoading)
@@ -315,8 +315,8 @@ struct AuthGatewayView: View {
                 }
             
         }
-        .alert("Hata", isPresented: $showAlert) {
-            Button("Tamam") { }
+        .alert(LocalizationKeys.Common.error.localized, isPresented: $showAlert) {
+            Button(LocalizationKeys.Common.ok.localized) { }
         } message: {
             Text(alertMessage)
         }
@@ -332,7 +332,8 @@ struct AuthGatewayView: View {
             }
 
             // Auto-focus first field
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(800))
                 focusedField = authMode == .signup ? .fullName : .email
             }
         }
@@ -360,26 +361,26 @@ struct AuthGatewayView: View {
         var hasErrors = false
 
         if authMode == .signup && fullName.isEmpty {
-            fieldErrors["fullName"] = "Ad soyad gerekli"
+            fieldErrors["fullName"] = LocalizationKeys.Auth.Error.fullNameRequired.localized
             triggerShakeAnimation("fullName")
             hasErrors = true
         }
 
         if !isValidEmail(email) {
-            fieldErrors["email"] = "Geçerli bir e-posta adresi girin"
+            fieldErrors["email"] = LocalizationKeys.Auth.Error.invalidEmail.localized
             triggerShakeAnimation("email")
             hasErrors = true
         }
 
         if password.count < 6 {
-            fieldErrors["password"] = "Şifre en az 6 karakter olmalı"
+            fieldErrors["password"] = LocalizationKeys.Auth.Error.passwordTooShort.localized
             triggerShakeAnimation("password")
             hasErrors = true
         }
 
         if authMode == .signup && !acceptTerms {
             // Show alert for terms
-            alertMessage = "Lütfen kullanım koşullarını kabul edin"
+            alertMessage = LocalizationKeys.Auth.Error.acceptTerms.localized
             showAlert = true
             return
         }
@@ -421,7 +422,8 @@ struct AuthGatewayView: View {
             isShaking = true
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(500))
             shakeFieldName = nil
             isShaking = false
         }
@@ -432,17 +434,17 @@ struct AuthGatewayView: View {
 
         if errorMessage.contains("email") {
             if errorMessage.contains("already") {
-                fieldErrors["email"] = "Bu e-posta zaten kayıtlı"
+                fieldErrors["email"] = LocalizationKeys.Auth.Error.emailInUse.localized
                 triggerShakeAnimation("email")
             } else {
-                fieldErrors["email"] = "E-posta hatalı"
+                fieldErrors["email"] = LocalizationKeys.Auth.Error.wrongEmail.localized
                 triggerShakeAnimation("email")
             }
         } else if errorMessage.contains("password") {
-            fieldErrors["password"] = "Şifre hatalı"
+            fieldErrors["password"] = LocalizationKeys.Auth.Error.wrongPassword.localized
             triggerShakeAnimation("password")
         } else {
-            alertMessage = authMode == .signup ? "Hesap oluşturma hatası: \(errorMessage)" : "Giriş hatası: \(errorMessage)"
+            alertMessage = authMode == .signup ? "\(LocalizationKeys.Auth.Error.signUpFailed.localized)\(errorMessage)" : "\(LocalizationKeys.Auth.Error.signInFailed.localized)\(errorMessage)"
             showAlert = true
         }
     }
@@ -451,7 +453,7 @@ struct AuthGatewayView: View {
     private func handleGoogleSignIn() {
         guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
               let rootViewController = windowScene.windows.first?.rootViewController else {
-            alertMessage = "Google ile giriş yapılamadı. Lütfen tekrar deneyin."
+            alertMessage = LocalizationKeys.Auth.Error.googleSignInFailed.localized
             showAlert = true
             return
         }
@@ -467,7 +469,7 @@ struct AuthGatewayView: View {
                     showSuccess = true
                 case .failure(let error):
                     RoutaHapticsManager.shared.error()
-                    alertMessage = "Google ile giriş hatası: \(error.localizedDescription)"
+                    alertMessage = "\(LocalizationKeys.Auth.Error.googleSignInFailed.localized) \(error.localizedDescription)"
                     showAlert = true
                 }
             }
@@ -487,7 +489,7 @@ struct TabButton: View {
         }) {
             Text(title)
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundColor(isSelected ? .white : .white.opacity(0.5))
+                .foregroundStyle(isSelected ? .white : .white.opacity(0.5))
                 .frame(maxWidth: .infinity)
                 .frame(height: 50)
                 .background(
@@ -506,7 +508,7 @@ struct TabButton: View {
                         }
                     }
                 )
-                .cornerRadius(12)
+                .clipShape(.rect(cornerRadius: 12))
         }
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
     }
@@ -539,7 +541,7 @@ struct SocialButton: View {
                 Text(title)
                     .font(.system(size: 16, weight: .medium))
             }
-            .foregroundColor(.white)
+            .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 54)
             .background(
@@ -565,17 +567,17 @@ struct CustomTextField: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .foregroundColor(.white.opacity(0.6))
+                .foregroundStyle(.white.opacity(0.6))
                 .frame(width: 20)
             
             ZStack(alignment: .leading) {
                 if text.isEmpty {
                     Text(placeholder)
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(0.6))
                         .font(.system(size: 16))
                 }
                 TextField("", text: $text)
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .font(.system(size: 16))
                     .autocapitalization(.none)
                     .keyboardType(keyboardType)
@@ -604,17 +606,17 @@ struct CustomSecureField: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .foregroundColor(.white.opacity(0.6))
+                .foregroundStyle(.white.opacity(0.6))
                 .frame(width: 20)
             
             ZStack(alignment: .leading) {
                 if text.isEmpty {
                     Text(placeholder)
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(0.6))
                         .font(.system(size: 16))
                 }
                 SecureField("", text: $text)
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .font(.system(size: 16))
                     .tint(Color(red: 0.13, green: 0.59, blue: 0.95))
             }

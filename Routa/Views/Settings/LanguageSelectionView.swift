@@ -35,7 +35,7 @@ struct LanguageSelectionView: View {
                         saveLanguageSelection()
                     }
                     .disabled(selectedLanguage.code == languageManager.currentLanguage)
-                    .foregroundColor(selectedLanguage.code == languageManager.currentLanguage ? .routaTextSecondary : .routaPrimary)
+                    .foregroundStyle(selectedLanguage.code == languageManager.currentLanguage ? Color.routaTextSecondary : Color.routaPrimary)
                 }
             }
         }
@@ -47,16 +47,16 @@ struct LanguageSelectionView: View {
             VStack(spacing: RoutaSpacing.md) {
                 Image(systemName: "globe")
                     .font(.system(size: 60))
-                    .foregroundColor(.routaPrimary)
+                    .foregroundStyle(Color.routaPrimary)
                 
                 Text(getCurrentLocalizedTitle())
                     .routaTitle2()
-                    .foregroundColor(.routaText)
+                    .foregroundStyle(Color.routaText)
                     .multilineTextAlignment(.center)
                 
                 Text(getCurrentLocalizedSubtitle())
                     .routaCallout()
-                    .foregroundColor(.routaTextSecondary)
+                    .foregroundStyle(Color.routaTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, RoutaSpacing.md)
             }
@@ -141,11 +141,11 @@ struct LanguageOptionRow: View {
                         VStack(alignment: .leading, spacing: RoutaSpacing.xs) {
                             Text(language.name)
                                 .routaHeadline()
-                                .foregroundColor(.routaText)
+                                .foregroundStyle(Color.routaText)
                             
                             Text(language.englishName)
                                 .routaCaption1()
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                     }
                     
@@ -156,7 +156,7 @@ struct LanguageOptionRow: View {
                         if isCurrent {
                             Text(getCurrentCurrentLabel())
                                 .routaCaption2()
-                                .foregroundColor(.routaSuccess)
+                                .foregroundStyle(Color.routaSuccess)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 4)
                                 .background(
@@ -168,11 +168,11 @@ struct LanguageOptionRow: View {
                         if isSelected {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: 20))
-                                .foregroundColor(.routaPrimary)
+                                .foregroundStyle(Color.routaPrimary)
                         } else {
                             Image(systemName: "circle")
                                 .font(.system(size: 20))
-                                .foregroundColor(.routaTextSecondary)
+                                .foregroundStyle(Color.routaTextSecondary)
                         }
                     }
                 }

@@ -40,7 +40,7 @@ struct CardStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .background(RoutaTheme.cardBackground)
-            .cornerRadius(RoutaTheme.mediumRadius)
+            .clipShape(.rect(cornerRadius: RoutaTheme.mediumRadius))
             .shadow(color: RoutaTheme.defaultShadow, radius: 5, x: 0, y: 2)
     }
 }
@@ -57,8 +57,8 @@ struct PrimaryButtonStyle: ButtonStyle {
                     endPoint: .bottomTrailing
                 )
             )
-            .foregroundColor(.white)
-            .cornerRadius(RoutaTheme.mediumRadius)
+            .foregroundStyle(.white)
+            .clipShape(.rect(cornerRadius: RoutaTheme.mediumRadius))
             .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
             .animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
     }

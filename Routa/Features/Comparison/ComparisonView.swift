@@ -118,15 +118,15 @@ struct ComparisonView: View {
         VStack(spacing: 16) {
             Image(systemName: "arrow.left.arrow.right.circle")
                 .font(.system(size: 48))
-                .foregroundColor(.gray.opacity(0.5))
+                .foregroundStyle(.gray.opacity(0.5))
 
             Text("Select destinations to compare")
                 .font(.headline)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.secondary)
 
             Text("Tap on the cards above to choose destinations")
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.secondary)
                 .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 32)
@@ -140,12 +140,12 @@ struct ComparisonView: View {
                     if let climate = left.climate {
                         Text(climate)
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                             .multilineTextAlignment(.center)
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -159,12 +159,12 @@ struct ComparisonView: View {
                     if let climate = right.climate {
                         Text(climate)
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                             .multilineTextAlignment(.center)
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -184,23 +184,23 @@ struct ComparisonView: View {
                             Text(cost.symbol)
                                 .font(.title2)
                                 .fontWeight(.bold)
-                                .foregroundColor(costColor(for: cost.level))
+                                .foregroundStyle(costColor(for: cost.level))
 
                             Text(cost.level)
                                 .font(.caption2)
                                 .fontWeight(.medium)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
 
                         Text(cost.description)
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -216,23 +216,23 @@ struct ComparisonView: View {
                             Text(cost.symbol)
                                 .font(.title2)
                                 .fontWeight(.bold)
-                                .foregroundColor(costColor(for: cost.level))
+                                .foregroundStyle(costColor(for: cost.level))
 
                             Text(cost.level)
                                 .font(.caption2)
                                 .fontWeight(.medium)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
 
                         Text(cost.description)
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -251,19 +251,19 @@ struct ComparisonView: View {
                         ForEach(attractions.prefix(3), id: \.name) { attraction in
                             Text(attraction.name)
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
                     } else if !left.popularPlaces.isEmpty {
                         // Fallback: show popularPlaces if topAttractions is missing
                         ForEach(left.popularPlaces.prefix(3)) { place in
                             Text(place.name)
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -278,19 +278,19 @@ struct ComparisonView: View {
                         ForEach(attractions.prefix(3), id: \.name) { attraction in
                             Text(attraction.name)
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
                     } else if !right.popularPlaces.isEmpty {
                         // Fallback: show popularPlaces if topAttractions is missing
                         ForEach(right.popularPlaces.prefix(3)) { place in
                             Text(place.name)
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -308,12 +308,12 @@ struct ComparisonView: View {
                     if let styles = left.travelStyle, !styles.isEmpty {
                         Text(styles.joined(separator: ", "))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                             .multilineTextAlignment(.center)
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -327,12 +327,12 @@ struct ComparisonView: View {
                     if let styles = right.travelStyle, !styles.isEmpty {
                         Text(styles.joined(separator: ", "))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                             .multilineTextAlignment(.center)
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -355,14 +355,14 @@ struct ComparisonView: View {
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 4)
                                     .background(Color.routaPrimary.opacity(0.2))
-                                    .foregroundColor(.routaPrimary)
-                                    .cornerRadius(12)
+                                    .foregroundStyle(Color.routaPrimary)
+                                    .clipShape(.rect(cornerRadius: 12))
                             }
                         }
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -381,14 +381,14 @@ struct ComparisonView: View {
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 4)
                                     .background(Color.green.opacity(0.2))
-                                    .foregroundColor(.green)
-                                    .cornerRadius(12)
+                                    .foregroundStyle(Color.green)
+                                    .clipShape(.rect(cornerRadius: 12))
                             }
                         }
                     } else {
                         Text("No data")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -408,7 +408,7 @@ struct ComparisonView: View {
 
                 Text("Based on your comparison, you might also like these destinations.")
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.secondary)
             }
             .padding(.horizontal, 16)
 
@@ -457,7 +457,7 @@ struct GridDestinationCard: View {
                                         Color.black.opacity(0.3)
                                         Image(systemName: "pencil")
                                             .font(.system(size: 20))
-                                            .foregroundColor(.white)
+                                            .foregroundStyle(.white)
                                     }
                                     .clipShape(RoundedRectangle(cornerRadius: 16))
                                 )
@@ -469,7 +469,7 @@ struct GridDestinationCard: View {
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 16)
                                         .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [8, 4]))
-                                        .foregroundColor(.routaTextSecondary.opacity(0.3))
+                                        .foregroundStyle(Color.routaTextSecondary.opacity(0.3))
                                 )
                                 .overlay(
                                     ZStack {
@@ -479,7 +479,7 @@ struct GridDestinationCard: View {
 
                                         Image(systemName: "plus")
                                             .font(.system(size: 20, weight: .semibold))
-                                            .foregroundColor(.white)
+                                            .foregroundStyle(.white)
                                     }
                                 )
                         }
@@ -490,7 +490,7 @@ struct GridDestinationCard: View {
                 Text(title)
                     .font(.subheadline)
                     .fontWeight(.bold)
-                    .foregroundColor(.primary)
+                    .foregroundStyle(Color.primary)
                     .multilineTextAlignment(.center)
                     .lineLimit(1)
             }
@@ -509,7 +509,7 @@ struct ComparisonSection<Content: View>: View {
             Text(title)
                 .font(.caption)
                 .fontWeight(.semibold)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.secondary)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(Color.routaBackground)
@@ -545,11 +545,11 @@ struct SuggestedDestinationCard: View {
                 Text(destination.name + (destination.country.isEmpty ? "" : ", \(destination.country)"))
                     .font(.headline)
                     .fontWeight(.bold)
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
 
                 Text(destination.description)
                     .font(.caption)
-                    .foregroundColor(.white.opacity(0.9))
+                    .foregroundStyle(.white.opacity(0.9))
                     .lineLimit(2)
             }
             .padding(16)
@@ -622,20 +622,20 @@ struct DestinationPickerRow: View {
                     Text(destination.name)
                         .font(.subheadline)
                         .fontWeight(.semibold)
-                        .foregroundColor(.primary)
+                        .foregroundStyle(Color.primary)
 
                     Text(destination.country)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
 
                     if let rating = destination.rating {
                         HStack(spacing: 3) {
                             Image(systemName: "star.fill")
                                 .font(.system(size: 9))
-                                .foregroundColor(.yellow)
+                                .foregroundStyle(Color.yellow)
                             Text(String(format: "%.1f", rating))
                                 .font(.caption2)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
                     }
                 }
@@ -645,7 +645,7 @@ struct DestinationPickerRow: View {
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 22))
-                        .foregroundColor(.routaPrimary)
+                        .foregroundStyle(Color.routaPrimary)
                 }
             }
             .padding(12)

@@ -2,13 +2,13 @@ import SwiftUI
 
 struct RouteGeneratorView: View {
     let destination: Destination
-    @StateObject private var viewModel: RouteGeneratorViewModel
+    @State private var viewModel: RouteGeneratorViewModel
     @Environment(\.dismiss) var dismiss
     @State private var showGeneratedRoute = false
     
     init(destination: Destination, routeRepository: RouteRepository) {
         self.destination = destination
-        _viewModel = StateObject(wrappedValue: RouteGeneratorViewModel(
+        self._viewModel = State(initialValue: RouteGeneratorViewModel(
             destination: destination,
             routeRepository: routeRepository
         ))
@@ -75,15 +75,14 @@ struct RouteGeneratorView: View {
             // Destination Image
             CustomAsyncImage(url: destination.imageURL, aspectRatio: 16/9)
                 .frame(height: 150)
-                .clipped()
-                .cornerRadius(12)
+                .clipShape(.rect(cornerRadius: 12))
                 .overlay(
                     LinearGradient(
                         gradient: Gradient(colors: [.clear, .black.opacity(0.5)]),
                         startPoint: .center,
                         endPoint: .bottom
                     )
-                    .cornerRadius(12)
+                    .clipShape(.rect(cornerRadius: 12))
                 )
                 .overlay(
                     VStack {
@@ -91,14 +90,14 @@ struct RouteGeneratorView: View {
                         Text(destination.name)
                             .font(.title2)
                             .fontWeight(.bold)
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .padding()
                     }
                 )
             
             Text("Seyahat planınızı özelleştirin")
                 .font(.subheadline)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.secondary)
         }
     }
     
@@ -154,7 +153,7 @@ struct RouteGeneratorView: View {
                 }) {
                     Image(systemName: "minus.circle.fill")
                         .font(.title2)
-                        .foregroundColor(viewModel.numberOfPeople > 1 ? .blue : .gray)
+                        .foregroundStyle(viewModel.numberOfPeople > 1 ? .blue : .gray)
                 }
                 .disabled(viewModel.numberOfPeople <= 1)
                 
@@ -170,16 +169,16 @@ struct RouteGeneratorView: View {
                 }) {
                     Image(systemName: "plus.circle.fill")
                         .font(.title2)
-                        .foregroundColor(viewModel.numberOfPeople < 10 ? .blue : .gray)
+                        .foregroundStyle(viewModel.numberOfPeople < 10 ? .blue : .gray)
                 }
                 .disabled(viewModel.numberOfPeople >= 10)
             }
             .padding()
             .background(Color(.systemGray6))
-            .cornerRadius(12)
+            .clipShape(.rect(cornerRadius: 12))
         }
     }
-    
+
     // MARK: - Estimated Budget Section
     private var estimatedBudgetSection: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -193,7 +192,7 @@ struct RouteGeneratorView: View {
                     Text("₺\(Int(viewModel.estimatedTotalBudget))")
                         .font(.title2)
                         .fontWeight(.bold)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(Color.blue)
                 }
                 
                 HStack {
@@ -201,15 +200,15 @@ struct RouteGeneratorView: View {
                     Spacer()
                     Text("₺\(Int(viewModel.estimatedDailyBudget))")
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
                 }
             }
             .padding()
             .background(Color.blue.opacity(0.1))
-            .cornerRadius(12)
+            .clipShape(.rect(cornerRadius: 12))
         }
     }
-    
+
     // MARK: - Generate Button
     private var generateButton: some View {
         Button(action: {
@@ -240,9 +239,9 @@ struct RouteGeneratorView: View {
                 endPoint: .bottomTrailing
             )
         )
-        .foregroundColor(.white)
+        .foregroundStyle(.white)
         .fontWeight(.semibold)
-        .cornerRadius(12)
+        .clipShape(.rect(cornerRadius: 12))
         .disabled(viewModel.isGenerating)
     }
 }
@@ -265,8 +264,8 @@ struct DurationButton: View {
             }
             .frame(width: 70, height: 70)
             .background(isSelected ? Color.blue : Color(.systemGray6))
-            .foregroundColor(isSelected ? .white : .primary)
-            .cornerRadius(12)
+            .foregroundStyle(isSelected ? .white : .primary)
+            .clipShape(.rect(cornerRadius: 12))
         }
         .buttonStyle(.plain)
     }
@@ -291,7 +290,7 @@ struct BudgetTypeCard: View {
                     
                     Text(type.budgetDescription)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.secondary)
                         .multilineTextAlignment(.leading)
                     
                     Text(type.accommodationType)
@@ -299,21 +298,21 @@ struct BudgetTypeCard: View {
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(Color.blue.opacity(0.1))
-                        .foregroundColor(.blue)
-                        .cornerRadius(6)
+                        .foregroundStyle(Color.blue)
+                        .clipShape(.rect(cornerRadius: 6))
                 }
-                
+
                 Spacer()
                 
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.title2)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(Color.blue)
                 }
             }
             .padding()
             .background(isSelected ? Color.blue.opacity(0.05) : Color(.systemGray6))
-            .cornerRadius(12)
+            .clipShape(.rect(cornerRadius: 12))
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
                     .stroke(isSelected ? Color.blue : Color.clear, lineWidth: 2)

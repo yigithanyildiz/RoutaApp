@@ -204,7 +204,7 @@ struct RoutaButtonStyle: ButtonStyle {
     
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundColor(foregroundColor)
+            .foregroundStyle(foregroundColor)
             .padding(.horizontal, 24)
             .padding(.vertical, 12)
             .background(
